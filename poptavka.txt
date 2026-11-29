@@ -1,0 +1,11 @@
+Dobrý den,
+
+jsme řešitelský tým studentského projektu UOZ na FSI VUT v Brně. Zpracováváme předběžnou studii solárního carportu na parkovišti FEKT, Technická 12, Brno. Prosíme o nezávaznou orientační kalkulaci, nikoli o závaznou objednávku.
+
+Předpoklad: cca 106 stání, čtyři střechy po 69 × 5,5 m, sklon 15°, orientace JZ/SV, cílově 720 modulů 465 Wp (334,8 kWp DC), 320 kW AC. Geometrii a počet modulů je nutné ověřit; prosíme i o alternativní optimalizaci.
+
+Prosíme o rozpad ceny bez DPH a s DPH: konstrukce a základy, moduly, střídače, kabeláž a rozvaděče, ochrany, měření/EMS, projekce/statika/PBŘ, stavební a elektromontážní práce, revize, zprovoznění, připojení. Samostatně vyčíslete volitelnou baterii 100 kWh a osm řízených AC nabíjecích bodů (11–22 kW). Uveďte očekávaný výnos, záruky, servisní náklady, harmonogram, předpoklady a obdobnou referenci.
+
+Děkujeme za pomoc při akademickém projektu.
+S pozdravem
+[JMÉNO, kontakt, řešitelský tým UOZ]
