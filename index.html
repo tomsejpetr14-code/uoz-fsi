@@ -691,7 +691,8 @@
             <p>Jediná přímo dostupná časová řada spotřeby obsahuje 28 denních hodnot (4.–31. 3. 2023) na listu
                 <code>spotřeba FEKT</code>, D3:E30. Údaje jsou převzaté jako týmová data, nikoli nezávisle ověřené
                 fakturační měření. T1: 98 704,32 kWh, T2: 29 288,97 kWh; součet 127 993,30 kWh. Pracovní den: 5 069,03
-                kWh, víkend: 3 326,58 kWh.</p>
+                kWh, víkend: 3 326,58 kWh.
+            </p>
             <div class="cards three">
                 <article><b>1 668,5 MWh</b><span>roční extrapolace</span></article>
                 <article><b>190,5 kW</b><span>průměrný modelový příkon</span></article>
@@ -1132,6 +1133,12 @@
                         MWh. Extrapolace v<sub>20</sub>=v<sub>10</sub>(20/10)<sup>0,2</sup> dává 2,629 MWh (kapacitní
                         faktor 5,0 %). Exponent pouze předpoklad, městská turbulence může výnos snížit. Ani tato
                         varianta ekonomicky nekonkuruje FVE.</p>
+                    <iframe src="vitr/index.html" title="Interaktivní model větrné turbíny" width="100%" height="550"
+                        loading="lazy" style="border: 0; border-radius: 12px;">
+                    </iframe>
+                    <p class="muted">
+                        Ilustrační 3D model větrné turbíny o výkonu 6 kW.
+                    </p>
                 </article>
                 <article>
                     <h3>Tepelné čerpadlo</h3>
@@ -1173,55 +1180,56 @@
                 </div>
             </div>
             </div>
-  </div>
+            </div>
 
-  <div class="model-3d" style="margin: 24px 0;">
-    <h3>Interaktivní 3D model carportu</h3>
-    <iframe
-      src="3d/"
-      title="Interaktivní 3D model carportu"
-      loading="lazy"
-      style="width:100%; height:min(75vh, 720px); min-height:450px; border:0; border-radius:12px;">
-    </iframe>
-    <p>
-      <a href="3d/" target="_blank" rel="noopener">Otevřít 3D model v novém okně</a>
-    </p>
-  </div>
+            <div class="model-3d" style="margin: 24px 0;">
+                <h3>Interaktivní 3D model carportu</h3>
+                <iframe src="3d/" title="Interaktivní 3D model carportu" loading="lazy"
+                    style="width:100%; height:min(75vh, 720px); min-height:450px; border:0; border-radius:12px;">
+                </iframe>
+                <p>
+                    <a href="3d/" target="_blank" rel="noopener">Otevřít 3D model v novém okně</a>
+                </p>
+            </div>
 
-  <div class="diagram"><svg viewBox="0 0 760 220" role="img"
-            <div class="diagram"><svg viewBox="0 0 760 220" role="img"
-                    aria-label="Princip zapojení panelů, střídačů, rozvaděče, spotřeby a distribuční sítě">
-                    <defs>
-                        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3"
-                            orient="auto-start-reverse">
-                            <path d="M0 0L7 3L0 6Z" fill="#57778a" />
-                        </marker>
-                    </defs>
-                    <g stroke="#57778a" stroke-width="2" fill="none" marker-end="url(#arrow)">
-                        <path d="M155 70H205" />
-                        <path d="M340 70H390" />
-                        <path d="M530 70H590" />
-                        <path d="M460 100V150" />
-                        <path d="M530 90H555V180H590" />
-                    </g>
-                    <g stroke="#bfd1d9" fill="#eef5f7">
-                        <rect x="15" y="40" width="140" height="60" rx="8" />
-                        <rect x="205" y="40" width="135" height="60" rx="8" />
-                        <rect x="390" y="40" width="140" height="60" rx="8" />
-                        <rect x="590" y="40" width="155" height="60" rx="8" />
-                        <rect x="390" y="150" width="140" height="60" rx="8" />
-                        <rect x="590" y="150" width="155" height="60" rx="8" />
-                    </g>
-                    <g fill="#17354b" font-size="13" text-anchor="middle"><text x="85" y="65">720 modulů</text><text
-                            x="85" y="84">334,8 kWp DC</text><text x="272" y="65">4 střídače</text><text x="272"
-                            y="84">320 kW AC</text><text x="460" y="65">AC rozvaděč</text><text x="460" y="84">ochrany ·
-                            EMS</text><text x="667" y="65">Spotřeba FEKT</text><text x="667" y="84">vlastní
-                            využití</text><text x="460" y="175">Měření + PDS</text><text x="460" y="194">přetok / odběr
-                            ↔</text><text x="667" y="175">Volitelně EV</text><text x="667" y="194">a akumulace</text>
-                    </g>
-                </svg>
-                <p class="muted">Funkční blokové schéma; volitelné EV/baterie připojit za příslušným měřením na interní
-                    AC sběrnici, nikoli na stranu PDS. Nejde o jednopólové realizační schéma.</p>
+            <div class="diagram"><svg viewBox="0 0 760 220" role="img" <div class="diagram"><svg viewBox="0 0 760 220"
+                        role="img"
+                        aria-label="Princip zapojení panelů, střídačů, rozvaděče, spotřeby a distribuční sítě">
+                        <defs>
+                            <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3"
+                                orient="auto-start-reverse">
+                                <path d="M0 0L7 3L0 6Z" fill="#57778a" />
+                            </marker>
+                        </defs>
+                        <g stroke="#57778a" stroke-width="2" fill="none" marker-end="url(#arrow)">
+                            <path d="M155 70H205" />
+                            <path d="M340 70H390" />
+                            <path d="M530 70H590" />
+                            <path d="M460 100V150" />
+                            <path d="M530 90H555V180H590" />
+                        </g>
+                        <g stroke="#bfd1d9" fill="#eef5f7">
+                            <rect x="15" y="40" width="140" height="60" rx="8" />
+                            <rect x="205" y="40" width="135" height="60" rx="8" />
+                            <rect x="390" y="40" width="140" height="60" rx="8" />
+                            <rect x="590" y="40" width="155" height="60" rx="8" />
+                            <rect x="390" y="150" width="140" height="60" rx="8" />
+                            <rect x="590" y="150" width="155" height="60" rx="8" />
+                        </g>
+                        <g fill="#17354b" font-size="13" text-anchor="middle"><text x="85" y="65">720 modulů</text><text
+                                x="85" y="84">334,8 kWp DC</text><text x="272" y="65">4 střídače</text><text x="272"
+                                y="84">320 kW AC</text><text x="460" y="65">AC rozvaděč</text><text x="460"
+                                y="84">ochrany ·
+                                EMS</text><text x="667" y="65">Spotřeba FEKT</text><text x="667" y="84">vlastní
+                                využití</text><text x="460" y="175">Měření + PDS</text><text x="460" y="194">přetok /
+                                odběr
+                                ↔</text><text x="667" y="175">Volitelně EV</text><text x="667" y="194">a
+                                akumulace</text>
+                        </g>
+                    </svg>
+                    <p class="muted">Funkční blokové schéma; volitelné EV/baterie připojit za příslušným měřením na
+                        interní
+                        AC sběrnici, nikoli na stranu PDS. Nejde o jednopólové realizační schéma.</p>
             </div>
             <h3>Výpočet produkce</h3>
             <p>Výpočty!G44:G55 a G60:G71: měsíční ozáření H = denní ozáření × počet dní [kWh/m² za měsíc]. η je upravena
@@ -2208,7 +2216,7 @@ S pozdravem
     </main>
     <footer>UOZ · FSI VUT Brno · 2026 · Studentská studie, nikoli realizační dokumentace. <a href="#uvod">Zpět
             nahoru</a></footer>
-    <script>(() => {const $ = id => document.getElementById(id), F = (v, d = 1) => Number.isFinite(v) ? v.toLocaleString('cs-CZ', {minimumFractionDigits: d, maximumFractionDigits: d}) : 'nenastane'; const ids = ['cap', 'gen', 'own', 'price', 'export', 'opex', 'grant', 'disc']; const sets = [[20.137568, 276.267377, 70, 3.5, .5, 1.5, 0, 5], [16.783928, 306.963752, 85, 5, 1, 1.2, 0, 5], [13.521812, 337.660128, 95, 6, 1.5, 1, 0, 5]]; function preset(i) {ids.forEach((id, j) => $(id).value = sets[i][j]); $('preset').value = i; run()} function run() {let v = ids.map(id => {const el = $(id); return Math.max(+el.min, Math.min(+el.max, Number(el.value) || 0))}); const [c, g, s, p, x, o, h, r] = v; const cap = c * 1e6, init = cap * (1 - h / 100), rate = r / 100, cash = [-init], cum = [-init], dis = [-init]; for (let y = 1; y <= 25; y++) {cash[y] = g * 1000 * Math.pow(.996, y - 1) * (s / 100 * p + (1 - s / 100) * x) - cap * o / 100 - (y === 13 ? 600000 : 0); cum[y] = cum[y - 1] + cash[y]; dis[y] = dis[y - 1] + cash[y] / Math.pow(1 + rate, y)} function pb(arr) {if (arr[0] >= 0) return 0; for (let i = 1; i < arr.length; i++)if (arr[i] >= 0 && arr[i - 1] < 0) return i - 1 - arr[i - 1] / (arr[i] - arr[i - 1]); return NaN} function npv(q) {return cash.reduce((a, b, i) => a + b / Math.pow(1 + q, i), 0)} let irr = NaN, l = -.95, u = 5; if (init > 0 && npv(l) * npv(u) < 0) {for (let i = 0; i < 80; i++) {let m = (l + u) / 2; if (npv(l) * npv(m) > 0) l = m; else u = m} irr = (l + u) / 2 * 100} const stats = [[F(cash[1] / 1e6, 3) + ' mil. Kč', 'Čistý CF v 1. roce'], [F(dis[25] / 1e6, 3) + ' mil. Kč', 'NPV · 25 let'], [F(irr, 2) + (Number.isFinite(irr) ? ' %' : ''), 'IRR (orientační kořen)'], [cash[1] > 0 ? F(init / cash[1]) + ' let' : 'nenastane', 'Prostá I / CF₁'], [Number.isFinite(pb(cum)) ? F(pb(cum)) + ' let' : 'nenastane', 'Kumulativní návratnost'], [Number.isFinite(pb(dis)) ? F(pb(dis)) + ' let' : 'nenastane', 'Diskontovaná návratnost']]; $('result').innerHTML = stats.map(([a, b]) => `<article><b>${a}</b><span>${b}</span></article>`).join(''); const top = 20, bottom = 240, left = 65, right = 735, min = Math.min(0, ...cum, ...dis) / 1e6, max = Math.max(0, ...cum, ...dis) / 1e6, range = Math.max(1, max - min), Y = t => bottom - (t / 1e6 - min) / range * (bottom - top), X = i => left + (right - left) * i / 25; let svg = `<svg viewBox="0 0 760 290" role="img" aria-label="Graf kumulativních a diskontovaných peněžních toků, miliony korun"><text class="axis" x="8" y="14">mil. Kč</text>`; for (let i = 0; i <= 4; i++) {let val = min + range * i / 4, y = Y(val * 1e6); svg += `<line x1="${left}" x2="${right}" y1="${y}" y2="${y}" stroke="#dce4e9"/><text x="56" y="${y + 4}" text-anchor="end" class="axis">${F(val, 1)}</text>`} svg += `<line x1="${left}" x2="${right}" y1="${Y(0)}" y2="${Y(0)}" stroke="#708492" stroke-dasharray="5 4"/>`; for (let i = 0; i <= 25; i += 5)svg += `<text class="axis" x="${X(i)}" y="257" text-anchor="middle">${i}</text>`; for (const [arr, col] of [[cum, '#168569'], [dis, '#345c81']]) {svg += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${arr.map((t, i) => X(i) + ',' + Y(t)).join(' ')}"/>`; arr.forEach((t, i) => svg += `<circle cx="${X(i)}" cy="${Y(t)}" r="3" fill="${col}"><title>Rok ${i}: ${F(t / 1e6, 3)} mil. Kč</title></circle>`)} svg += '<text x="65" y="281" fill="#168569" font-size="13">● Kumulativní</text><text x="250" y="281" fill="#345c81" font-size="13">● Diskontovaný</text><text x="735" y="281" text-anchor="end" class="axis">rok</text></svg>'; $('cashchart').innerHTML = svg; $('cashTable').innerHTML = '<div class="tablewrap"><table><thead><tr><th>Rok</th><th>CF [Kč]</th><th>Kumulativní [Kč]</th><th>Diskontovaný kum. [Kč]</th></tr></thead><tbody>' + cash.map((v, i) => `<tr><th>${i}</th><td>${F(v, 0)}</td><td>${F(cum[i], 0)}</td><td>${F(dis[i], 0)}</td></tr>`).join('') + '</tbody></table></div>'} ids.forEach(id => $(id).addEventListener('input', run)); $('preset').addEventListener('change', e => preset(+e.target.value)); $('reset').addEventListener('click', () => preset(1)); $('copyEmail').addEventListener('click', async () => {try {await navigator.clipboard.writeText($('emailText').textContent); $('copyStatus').textContent = ' Zkopírováno.'} catch (e) {const r = document.createRange(); r.selectNodeContents($('emailText')); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); $('copyStatus').textContent = ' Text označen; použijte Ctrl+C.'} }); run(); if ('IntersectionObserver' in window) {const obs = new IntersectionObserver(es => es.forEach(e => {if (e.isIntersecting) {document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id))} }), {rootMargin: '-20% 0px -65% 0px'}); document.querySelectorAll('main section').forEach(s => obs.observe(s))} })();</script>
+    <script>(() => { const $ = id => document.getElementById(id), F = (v, d = 1) => Number.isFinite(v) ? v.toLocaleString('cs-CZ', { minimumFractionDigits: d, maximumFractionDigits: d }) : 'nenastane'; const ids = ['cap', 'gen', 'own', 'price', 'export', 'opex', 'grant', 'disc']; const sets = [[20.137568, 276.267377, 70, 3.5, .5, 1.5, 0, 5], [16.783928, 306.963752, 85, 5, 1, 1.2, 0, 5], [13.521812, 337.660128, 95, 6, 1.5, 1, 0, 5]]; function preset(i) { ids.forEach((id, j) => $(id).value = sets[i][j]); $('preset').value = i; run() } function run() { let v = ids.map(id => { const el = $(id); return Math.max(+el.min, Math.min(+el.max, Number(el.value) || 0)) }); const [c, g, s, p, x, o, h, r] = v; const cap = c * 1e6, init = cap * (1 - h / 100), rate = r / 100, cash = [-init], cum = [-init], dis = [-init]; for (let y = 1; y <= 25; y++) { cash[y] = g * 1000 * Math.pow(.996, y - 1) * (s / 100 * p + (1 - s / 100) * x) - cap * o / 100 - (y === 13 ? 600000 : 0); cum[y] = cum[y - 1] + cash[y]; dis[y] = dis[y - 1] + cash[y] / Math.pow(1 + rate, y) } function pb(arr) { if (arr[0] >= 0) return 0; for (let i = 1; i < arr.length; i++)if (arr[i] >= 0 && arr[i - 1] < 0) return i - 1 - arr[i - 1] / (arr[i] - arr[i - 1]); return NaN } function npv(q) { return cash.reduce((a, b, i) => a + b / Math.pow(1 + q, i), 0) } let irr = NaN, l = -.95, u = 5; if (init > 0 && npv(l) * npv(u) < 0) { for (let i = 0; i < 80; i++) { let m = (l + u) / 2; if (npv(l) * npv(m) > 0) l = m; else u = m } irr = (l + u) / 2 * 100 } const stats = [[F(cash[1] / 1e6, 3) + ' mil. Kč', 'Čistý CF v 1. roce'], [F(dis[25] / 1e6, 3) + ' mil. Kč', 'NPV · 25 let'], [F(irr, 2) + (Number.isFinite(irr) ? ' %' : ''), 'IRR (orientační kořen)'], [cash[1] > 0 ? F(init / cash[1]) + ' let' : 'nenastane', 'Prostá I / CF₁'], [Number.isFinite(pb(cum)) ? F(pb(cum)) + ' let' : 'nenastane', 'Kumulativní návratnost'], [Number.isFinite(pb(dis)) ? F(pb(dis)) + ' let' : 'nenastane', 'Diskontovaná návratnost']]; $('result').innerHTML = stats.map(([a, b]) => `<article><b>${a}</b><span>${b}</span></article>`).join(''); const top = 20, bottom = 240, left = 65, right = 735, min = Math.min(0, ...cum, ...dis) / 1e6, max = Math.max(0, ...cum, ...dis) / 1e6, range = Math.max(1, max - min), Y = t => bottom - (t / 1e6 - min) / range * (bottom - top), X = i => left + (right - left) * i / 25; let svg = `<svg viewBox="0 0 760 290" role="img" aria-label="Graf kumulativních a diskontovaných peněžních toků, miliony korun"><text class="axis" x="8" y="14">mil. Kč</text>`; for (let i = 0; i <= 4; i++) { let val = min + range * i / 4, y = Y(val * 1e6); svg += `<line x1="${left}" x2="${right}" y1="${y}" y2="${y}" stroke="#dce4e9"/><text x="56" y="${y + 4}" text-anchor="end" class="axis">${F(val, 1)}</text>` } svg += `<line x1="${left}" x2="${right}" y1="${Y(0)}" y2="${Y(0)}" stroke="#708492" stroke-dasharray="5 4"/>`; for (let i = 0; i <= 25; i += 5)svg += `<text class="axis" x="${X(i)}" y="257" text-anchor="middle">${i}</text>`; for (const [arr, col] of [[cum, '#168569'], [dis, '#345c81']]) { svg += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${arr.map((t, i) => X(i) + ',' + Y(t)).join(' ')}"/>`; arr.forEach((t, i) => svg += `<circle cx="${X(i)}" cy="${Y(t)}" r="3" fill="${col}"><title>Rok ${i}: ${F(t / 1e6, 3)} mil. Kč</title></circle>`) } svg += '<text x="65" y="281" fill="#168569" font-size="13">● Kumulativní</text><text x="250" y="281" fill="#345c81" font-size="13">● Diskontovaný</text><text x="735" y="281" text-anchor="end" class="axis">rok</text></svg>'; $('cashchart').innerHTML = svg; $('cashTable').innerHTML = '<div class="tablewrap"><table><thead><tr><th>Rok</th><th>CF [Kč]</th><th>Kumulativní [Kč]</th><th>Diskontovaný kum. [Kč]</th></tr></thead><tbody>' + cash.map((v, i) => `<tr><th>${i}</th><td>${F(v, 0)}</td><td>${F(cum[i], 0)}</td><td>${F(dis[i], 0)}</td></tr>`).join('') + '</tbody></table></div>' } ids.forEach(id => $(id).addEventListener('input', run)); $('preset').addEventListener('change', e => preset(+e.target.value)); $('reset').addEventListener('click', () => preset(1)); $('copyEmail').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('emailText').textContent); $('copyStatus').textContent = ' Zkopírováno.' } catch (e) { const r = document.createRange(); r.selectNodeContents($('emailText')); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); $('copyStatus').textContent = ' Text označen; použijte Ctrl+C.' } }); run(); if ('IntersectionObserver' in window) { const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id)) } }), { rootMargin: '-20% 0px -65% 0px' }); document.querySelectorAll('main section').forEach(s => obs.observe(s)) } })();</script>
 </body>
 
 </html>
