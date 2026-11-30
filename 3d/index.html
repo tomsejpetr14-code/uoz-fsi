@@ -14,11 +14,11 @@
                         const theme = parent.document.documentElement.dataset.theme;
                         if (theme === 'light' || theme === 'dark') return theme;
                     }
-                } catch (_) {}
+                } catch (_) { }
                 try {
                     const theme = localStorage.getItem('uoz-theme');
                     if (theme === 'light' || theme === 'dark') return theme;
-                } catch (_) {}
+                } catch (_) { }
                 return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
             function applyTheme() {
@@ -33,7 +33,7 @@
                             : [0.79, 0.85, 0.89, 1]));
                         if (typeof draw === 'function') draw();
                     }
-                } catch (_) {}
+                } catch (_) { }
             }
             applyTheme();
             document.addEventListener('DOMContentLoaded', applyTheme);
@@ -51,7 +51,7 @@
                         attributes: true, attributeFilter: ['data-theme']
                     });
                 }
-            } catch (_) {}
+            } catch (_) { }
         })();
     </script>
     <style>
@@ -266,22 +266,72 @@
             --teal: #80e2c6;
             --muted: #b6c8d2;
         }
-        [data-theme="dark"] body { background: #10232e; color: #e3edf3; }
+
+        [data-theme="dark"] body {
+            background: #10232e;
+            color: #e3edf3;
+        }
+
         [data-theme="dark"] .metric,
-        [data-theme="dark"] .panel { background: #172f3d; border-color: #36515e; }
-        [data-theme="dark"] .viewer { background: #172633; border-color: #36515e; }
-        [data-theme="dark"] .overlay { background: #10232eee; color: #dce8ee; }
-        [data-theme="dark"] .controls { background: #172f3d; border-top-color: #36515e; }
-        [data-theme="dark"] button { background: #203d4b; color: #e3edf3; border-color: #54717e; }
+        [data-theme="dark"] .panel {
+            background: #172f3d;
+            border-color: #36515e;
+        }
+
+        [data-theme="dark"] .viewer {
+            background: #172633;
+            border-color: #36515e;
+        }
+
+        [data-theme="dark"] .overlay {
+            background: #10232eee;
+            color: #dce8ee;
+        }
+
+        [data-theme="dark"] .controls {
+            background: #172f3d;
+            border-top-color: #36515e;
+        }
+
+        [data-theme="dark"] button {
+            background: #203d4b;
+            color: #e3edf3;
+            border-color: #54717e;
+        }
+
         [data-theme="dark"] button:hover,
-        [data-theme="dark"] button:focus-visible { background: #2b5360; border-color: #80e2c6; }
-        [data-theme="dark"] button:focus-visible { outline: 2px solid #80e2c6; outline-offset: 2px; }
-        [data-theme="dark"] input { accent-color: #65cfad; }
-        [data-theme="dark"] p.note { color: var(--muted); }
+        [data-theme="dark"] button:focus-visible {
+            background: #2b5360;
+            border-color: #80e2c6;
+        }
+
+        [data-theme="dark"] button:focus-visible {
+            outline: 2px solid #80e2c6;
+            outline-offset: 2px;
+        }
+
+        [data-theme="dark"] input {
+            accent-color: #65cfad;
+        }
+
+        [data-theme="dark"] p.note {
+            color: var(--muted);
+        }
+
         [data-theme="dark"] td,
-        [data-theme="dark"] th { border-bottom-color: #36515e; }
-        [data-theme="dark"] a { color: #80e2c6; }
-        [data-theme="dark"] #error { color: #ffd1b7; background: #492d28; }
+        [data-theme="dark"] th {
+            border-bottom-color: #36515e;
+        }
+
+        [data-theme="dark"] a {
+            color: #80e2c6;
+        }
+
+        [data-theme="dark"] #error {
+            color: #ffd1b7;
+            background: #492d28;
+        }
+
         /* Půdorys SVG ponecháváme čitelný v jeho původních barvách. */
     </style>
 </head>
@@ -301,10 +351,14 @@
                 alt="Půdorys navržené sestavy: dvě vnější jednostranné řady a střední dvojitá"
                 style="display:none;width:100%;height:auto;max-height:650px;object-fit:contain;background:#edf3f5">
             <div class="controls"><button id="iso">3D pohled</button><button id="top">Shora</button><button
-                    id="side">Příčný pohled</button><button id="detail">Detail konstrukce</button><button id="plus"
-                    aria-label="Přiblížit">+</button><button id="minus" aria-label="Oddálit">−</button><label><input
-                        id="panels" type="checkbox" checked> Panely</label><label><input id="parking" type="checkbox"
-                        checked> Stání</label><label><input id="chargers" type="checkbox" checked> Nabíječky</label>
+                    id="side">Příčný pohled</button><button id="detail">Detail konstrukce</button><label
+                    style="display:inline-flex; align-items:center; gap:8px;">
+                    Přiblížení
+                    <input id="zoom" type="range" min="0" max="100" value="18" aria-label="Přiblížení modelu"
+                        style="width:140px; cursor:pointer;">
+                </label><label><input id="panels" type="checkbox" checked> Panely</label><label><input id="parking"
+                        type="checkbox" checked> Stání</label><label><input id="chargers" type="checkbox" checked>
+                    Nabíječky</label>
             </div>
         </div>
         <p class="note">Tažením otáčíš model, kolečkem nebo dvěma prsty přibližuješ. Pravým tlačítkem / Shift + tažení
