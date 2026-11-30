@@ -1,2 +1,291 @@
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3D model | Solární carport FEKT VUT</title><style>
-:root{color-scheme:light;--navy:#102d40;--teal:#007e70;--muted:#526772}*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#183748;font:15px/1.5 system-ui,sans-serif}header{background:var(--navy);color:#fff;padding:22px max(20px,calc((100vw - 1200px)/2));}header a{color:#a7e9d8;text-decoration:none}h1{font-size:clamp(25px,4vw,36px);line-height:1.13;margin:12px 0 6px}header p{margin:0;color:#c3d6e0}.wrap{max-width:1240px;margin:auto;padding:20px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.metric,.panel{background:white;border:1px solid #d5e0e5;border-radius:12px;padding:14px}.metric b{display:block;color:var(--teal);font-size:23px}.metric small{color:var(--muted)}.viewer{position:relative;background:#dce7ec;border:1px solid #becfd7;border-radius:12px;overflow:hidden}canvas{display:block;width:100%;height:clamp(380px,65vh,680px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.overlay{position:absolute;top:12px;left:12px;background:#fffE;padding:7px 12px;border-radius:7px;pointer-events:none;font-size:12px;box-shadow:0 1px 5px #0001}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:13px;background:#fff;border-top:1px solid #d5e0e5}button{border:1px solid #b8cbd3;background:white;color:#183748;border-radius:7px;padding:8px 13px;font:inherit;cursor:pointer}button:hover,button:focus-visible{background:#e5f6f1;border-color:#007e70}label{padding:3px 5px;white-space:nowrap}input{accent-color:#007e70}p.note{color:#526772;font-size:13px;margin:9px 0 0}.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}h2{font-size:18px;margin:0 0 8px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-bottom:1px solid #e1e9ed;text-align:left}a{color:#006c62}#error{display:none;color:#9b341c;background:#fff3ec;padding:14px}footer{font-size:13px;color:var(--muted)}@media(max-width:720px){.metrics{grid-template-columns:1fr 1fr}.details{grid-template-columns:1fr}.wrap{padding:10px}canvas{height:54vh;min-height:320px}} </style></head><body><header><a href="../">← Projekt UOZ</a><h1>Interaktivní 3D model carportu</h1><p>FEKT VUT Brno · koncepční sestava 1 + 2 + 1 · studentská studie</p></header><main class="wrap"><div class="metrics"><div class="metric"><b>106</b><small>navržených stání</small></div><div class="metric"><b>720</b><small>panelů / 48 střešních polí</small></div><div class="metric"><b>3 / 4</b><small>konstrukce / střešní roviny</small></div><div class="metric"><b>334,8 kWp</b><small>cílový výkon při 465 Wp</small></div></div><div class="viewer"><canvas id="view" aria-label="Interaktivní prostorový model solárního parkoviště"></canvas><div class="overlay" id="status">Načítání 3D geometrie…</div><div id="error" role="alert"></div><img id="fallback" src="plan.svg" alt="Půdorys navržené sestavy: dvě vnější jednostranné řady a střední dvojitá" style="display:none;width:100%;height:auto;max-height:650px;object-fit:contain;background:#edf3f5"><div class="controls"><button id="iso">3D pohled</button><button id="top">Shora</button><button id="side">Příčný pohled</button><button id="detail">Detail konstrukce</button><button id="plus" aria-label="Přiblížit">+</button><button id="minus" aria-label="Oddálit">−</button><label><input id="panels" type="checkbox" checked> Panely</label><label><input id="parking" type="checkbox" checked> Stání</label><label><input id="chargers" type="checkbox" checked> Nabíječky</label></div></div><p class="note">Tažením otáčíš model, kolečkem nebo dvěma prsty přibližuješ. Pravým tlačítkem / Shift + tažení posouváš pohled. Předvolby kamery obnovují výchozí polohu.</p><div class="details"><section class="panel"><h2>Dispozice</h2><table><thead><tr><th>Řada</th><th>Stání</th><th>Panely</th></tr></thead><tbody><tr><td>Levá jednostranná</td><td>26</td><td>180</td></tr><tr><td>Střední oboustranná</td><td>54</td><td>360</td></tr><tr><td>Pravá jednostranná (otočená)</td><td>26</td><td>180</td></tr></tbody></table><p class="note">12 polí na každé rovině; nominální délka 69,41 m. Dvě modelové jízdní uličky cca 6 m. Osm schematických AC bodů. Dispozice není geodeticky zaměřená.</p></section><section class="panel"><h2>Rozdíl mezi modelem a projektem</h2><p>3D díly pocházejí z konfigurátoru SoloPort společnosti TOPREGAL. Zachovávají dodavatelskou geometrii: sklon přibližně 6,7°, výška přibližně 3,46 m. Projekt UOZ uvažuje sklon 15°, výšku cca 4 m a moduly 465 Wp.</p><p class="note">Původní dodavatelská pole mají 15 × 420 Wp, tj. při 720 panelech 302,4 kWp. Zobrazených 334,8 kWp je cílová hodnota našeho projektu. Při 48 jednostranných ekvivalentních polích má dodavatelská konfigurace nominálně 96 stání (2 na pole). Zde vyznačených 106 stání je vlastní pracovní dispozice, nikoliv potvrzená kapacita systému výrobce; ověřit kolize se sloupy a skutečnou šířku stání. Před realizací ověřit geometrii, průjezdné profily, spoje, založení a přesnou polohu sloupů.</p></section></div><footer>Zdroj 3D komponent: <a href="https://www.topregal.cz/cs/solarniho-parkoviste-konfigurator/">TOPREGAL / SoloPort – konfigurátor solárního parkoviště</a>. Vlastní sestavení a dispoziční vrstva: projekt UOZ. Veřejné použití původních modelových dat podléhá oprávnění držitele práv. Technická vizualizace, nikoliv projektová dokumentace.</footer></main><script src="viewer.js" defer></script></body></html>
+<!doctype html>
+<html lang="cs">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3D model | Solární carport FEKT VUT</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --navy: #102d40;
+            --teal: #007e70;
+            --muted: #526772
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f6;
+            color: #183748;
+            font: 15px/1.5 system-ui, sans-serif
+        }
+
+        header {
+            background: var(--navy);
+            color: #fff;
+            padding: 22px max(20px, calc((100vw - 1200px)/2));
+        }
+
+        header a {
+            color: #a7e9d8;
+            text-decoration: none
+        }
+
+        h1 {
+            font-size: clamp(25px, 4vw, 36px);
+            line-height: 1.13;
+            margin: 12px 0 6px
+        }
+
+        header p {
+            margin: 0;
+            color: #c3d6e0
+        }
+
+        .wrap {
+            max-width: 1240px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px
+        }
+
+        .metric,
+        .panel {
+            background: white;
+            border: 1px solid #d5e0e5;
+            border-radius: 12px;
+            padding: 14px
+        }
+
+        .metric b {
+            display: block;
+            color: var(--teal);
+            font-size: 23px
+        }
+
+        .metric small {
+            color: var(--muted)
+        }
+
+        .viewer {
+            position: relative;
+            background: #dce7ec;
+            border: 1px solid #becfd7;
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: clamp(380px, 65vh, 680px);
+            touch-action: none;
+            cursor: grab
+        }
+
+        canvas:active {
+            cursor: grabbing
+        }
+
+        .overlay {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #fffE;
+            padding: 7px 12px;
+            border-radius: 7px;
+            pointer-events: none;
+            font-size: 12px;
+            box-shadow: 0 1px 5px #0001
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            padding: 13px;
+            background: #fff;
+            border-top: 1px solid #d5e0e5
+        }
+
+        button {
+            border: 1px solid #b8cbd3;
+            background: white;
+            color: #183748;
+            border-radius: 7px;
+            padding: 8px 13px;
+            font: inherit;
+            cursor: pointer
+        }
+
+        button:hover,
+        button:focus-visible {
+            background: #e5f6f1;
+            border-color: #007e70
+        }
+
+        label {
+            padding: 3px 5px;
+            white-space: nowrap
+        }
+
+        input {
+            accent-color: #007e70
+        }
+
+        p.note {
+            color: #526772;
+            font-size: 13px;
+            margin: 9px 0 0
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0
+        }
+
+        h2 {
+            font-size: 18px;
+            margin: 0 0 8px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px
+        }
+
+        td,
+        th {
+            padding: 8px 4px;
+            border-bottom: 1px solid #e1e9ed;
+            text-align: left
+        }
+
+        a {
+            color: #006c62
+        }
+
+        #error {
+            display: none;
+            color: #9b341c;
+            background: #fff3ec;
+            padding: 14px
+        }
+
+        footer {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        @media(max-width:720px) {
+            .metrics {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .details {
+                grid-template-columns: 1fr
+            }
+
+            .wrap {
+                padding: 10px
+            }
+
+            canvas {
+                height: 54vh;
+                min-height: 320px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="wrap">
+        <div class="metrics">
+            <div class="metric"><b>106</b><small>navržených stání</small></div>
+            <div class="metric"><b>720</b><small>panelů / 48 střešních polí</small></div>
+            <div class="metric"><b>3 / 4</b><small>konstrukce / střešní roviny</small></div>
+            <div class="metric"><b>334,8 kWp</b><small>cílový výkon při 465 Wp</small></div>
+        </div>
+        <div class="viewer"><canvas id="view" aria-label="Interaktivní prostorový model solárního parkoviště"></canvas>
+            <div class="overlay" id="status">Načítání 3D geometrie…</div>
+            <div id="error" role="alert"></div><img id="fallback" src="plan.svg"
+                alt="Půdorys navržené sestavy: dvě vnější jednostranné řady a střední dvojitá"
+                style="display:none;width:100%;height:auto;max-height:650px;object-fit:contain;background:#edf3f5">
+            <div class="controls"><button id="iso">3D pohled</button><button id="top">Shora</button><button
+                    id="side">Příčný pohled</button><button id="detail">Detail konstrukce</button><button id="plus"
+                    aria-label="Přiblížit">+</button><button id="minus" aria-label="Oddálit">−</button><label><input
+                        id="panels" type="checkbox" checked> Panely</label><label><input id="parking" type="checkbox"
+                        checked> Stání</label><label><input id="chargers" type="checkbox" checked> Nabíječky</label>
+            </div>
+        </div>
+        <p class="note">Tažením otáčíš model, kolečkem nebo dvěma prsty přibližuješ. Pravým tlačítkem / Shift + tažení
+            posouváš pohled. Předvolby kamery obnovují výchozí polohu.</p>
+        <div class="details">
+            <section class="panel">
+                <h2>Dispozice</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Řada</th>
+                            <th>Stání</th>
+                            <th>Panely</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Levá jednostranná</td>
+                            <td>26</td>
+                            <td>180</td>
+                        </tr>
+                        <tr>
+                            <td>Střední oboustranná</td>
+                            <td>54</td>
+                            <td>360</td>
+                        </tr>
+                        <tr>
+                            <td>Pravá jednostranná (otočená)</td>
+                            <td>26</td>
+                            <td>180</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="note">12 polí na každé rovině; nominální délka 69,41 m. Dvě modelové jízdní uličky cca 6 m.
+                    Osm schematických AC bodů. Dispozice není geodeticky zaměřená.</p>
+            </section>
+            <section class="panel">
+                <h2>Rozdíl mezi modelem a projektem</h2>
+                <p>3D díly pocházejí z konfigurátoru SoloPort společnosti TOPREGAL. Zachovávají dodavatelskou geometrii:
+                    sklon přibližně 6,7°, výška přibližně 3,46 m. Projekt UOZ uvažuje sklon 15°, výšku cca 4 m a moduly
+                    465 Wp.</p>
+                <p class="note">Původní dodavatelská pole mají 15 × 420 Wp, tj. při 720 panelech 302,4 kWp. Zobrazených
+                    334,8 kWp je cílová hodnota našeho projektu. Při 48 jednostranných ekvivalentních polích má
+                    dodavatelská konfigurace nominálně 96 stání (2 na pole). Zde vyznačených 106 stání je vlastní
+                    pracovní dispozice, nikoliv potvrzená kapacita systému výrobce; ověřit kolize se sloupy a skutečnou
+                    šířku stání. Před realizací ověřit geometrii, průjezdné profily, spoje, založení a přesnou polohu
+                    sloupů.</p>
+            </section>
+        </div>
+        <footer>Zdroj 3D komponent: <a href="https://www.topregal.cz/cs/solarniho-parkoviste-konfigurator/">TOPREGAL /
+                SoloPort – konfigurátor solárního parkoviště</a>. Vlastní sestavení a dispoziční vrstva: projekt UOZ.
+            Veřejné použití původních modelových dat podléhá oprávnění držitele práv. Technická vizualizace, nikoliv
+            projektová dokumentace.</footer>
+    </main>
+    <script src="viewer.js" defer></script>
+</body>
+
+</html>
