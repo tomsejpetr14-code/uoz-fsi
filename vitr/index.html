@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="cs">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Větrná turbína | UOZ FEKT</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --navy: #102d40;
+            --teal: #007e70;
+            --muted: #526772
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f6;
+            color: #183748;
+            font: 15px/1.5 system-ui, sans-serif
+        }
+
+        header {
+            background: var(--navy);
+            color: #fff;
+            padding: 22px max(20px, calc((100vw - 1200px)/2));
+        }
+
+        header a {
+            color: #a7e9d8;
+            text-decoration: none
+        }
+
+        h1 {
+            font-size: clamp(25px, 4vw, 36px);
+            line-height: 1.13;
+            margin: 12px 0 6px
+        }
+
+        header p {
+            margin: 0;
+            color: #c3d6e0
+        }
+
+        .wrap {
+            max-width: 1240px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px
+        }
+
+        .metric,
+        .panel {
+            background: white;
+            border: 1px solid #d5e0e5;
+            border-radius: 12px;
+            padding: 14px
+        }
+
+        .metric b {
+            display: block;
+            color: var(--teal);
+            font-size: 23px
+        }
+
+        .metric small {
+            color: var(--muted)
+        }
+
+        .viewer {
+            position: relative;
+            background: #dce7ec;
+            border: 1px solid #becfd7;
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: clamp(380px, 65vh, 680px);
+            touch-action: none;
+            cursor: grab
+        }
+
+        canvas:active {
+            cursor: grabbing
+        }
+
+        .overlay {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #fffE;
+            padding: 7px 12px;
+            border-radius: 7px;
+            pointer-events: none;
+            font-size: 12px;
+            box-shadow: 0 1px 5px #0001
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            padding: 13px;
+            background: #fff;
+            border-top: 1px solid #d5e0e5
+        }
+
+        button {
+            border: 1px solid #b8cbd3;
+            background: white;
+            color: #183748;
+            border-radius: 7px;
+            padding: 8px 13px;
+            font: inherit;
+            cursor: pointer
+        }
+
+        button:hover,
+        button:focus-visible {
+            background: #e5f6f1;
+            border-color: #007e70
+        }
+
+        label {
+            padding: 3px 5px;
+            white-space: nowrap
+        }
+
+        input {
+            accent-color: #007e70
+        }
+
+        p.note {
+            color: #526772;
+            font-size: 13px;
+            margin: 9px 0 0
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0
+        }
+
+        h2 {
+            font-size: 18px;
+            margin: 0 0 8px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px
+        }
+
+        td,
+        th {
+            padding: 8px 4px;
+            border-bottom: 1px solid #e1e9ed;
+            text-align: left
+        }
+
+        a {
+            color: #006c62
+        }
+
+        #error {
+            display: none;
+            color: #9b341c;
+            background: #fff3ec;
+            padding: 14px
+        }
+
+        footer {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        @media(max-width:720px) {
+            .metrics {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .details {
+                grid-template-columns: 1fr
+            }
+
+            .wrap {
+                padding: 10px
+            }
+
+            canvas {
+                height: 54vh;
+                min-height: 320px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="wrap">
+        <div class="metrics">
+            <div class="metric"><b>10 kW</b><small>název 3D modelu</small></div>
+            <div class="metric"><b>2,97 m/s</b><small>průměr větru v týmových datech (10 m)</small></div>
+            <div class="metric"><b>6 kW</b><small>SD6 ve výpočtu ze cvičení</small></div>
+            <div class="metric"><b>334,8 kWp</b><small>cílový výkon carportu</small></div>
+        </div>
+        <div class="viewer"><canvas id="view" aria-label="Interaktivní 3D model turbíny a měřítkové srovnání"></canvas>
+            <div class="overlay" id="status">Načítání 3D geometrie…</div>
+            <div id="error" role="alert"></div>
+            <div id="fallback" style="display:none;padding:25px">WebGL 2 není dostupné. Technické srovnání je uvedeno
+                níže.</div>
+            <div class="controls"><button id="iso">Turbína</button><button id="compare">Srovnat s
+                    carportem</button><button id="top">Shora</button><button id="side">Čelní pohled</button><button
+                    id="detail">Detail rotoru</button><button id="plus" aria-label="Přiblížit">+</button><button
+                    id="minus" aria-label="Oddálit">−</button><label><input id="animate" type="checkbox" checked>
+                    Rotor</label><label>Rychlost animace <input id="speed" type="range" min="0.1" max="2" step="0.1"
+                        value="1"></label><label><input id="reference" type="checkbox"> Carport</label></div>
+        </div>
+        <p class="note">Tažením otáčíš model, kolečkem nebo dvěma prsty přibližuješ. Pravým tlačítkem / Shift + tažení
+            posouváš pohled. Rychlost animace není fyzikální simulace větru.</p>
+        <div class="details">
+            <section class="panel">
+                <h2>Technické srovnání</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ukazatel</th>
+                            <th>Vítr (SD6)</th>
+                            <th>FVE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Jmenovitý výkon</td>
+                            <td>6 kW</td>
+                            <td>334,8 kWp</td>
+                        </tr>
+                        <tr>
+                            <td>Roční výroba</td>
+                            <td>1,51 MWh</td>
+                            <td>307 MWh</td>
+                        </tr>
+                        <tr>
+                            <td>Využití nominálního výkonu</td>
+                            <td>2,9 %</td>
+                            <td>10,5 %</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="note">SD6: původní součet U88 podle hodinového histogramu ERA5 (rok 2025, výška 10 m), nikoli
+                    odhad pro zobrazenou 10kW turbínu. FVE: pracovní model projektu. Výsledky nejsou měřením skutečné
+                    výroby.</p>
+            </section>
+            <section class="panel">
+                <h2>Model a měřítko</h2>
+                <p>UM Windmill 10 kW je odlišný model od SD6 ve cvičení. Pro vizuální porovnání jsou jednotky zdrojové
+                    geometrie interpretovány jako centimetry (výška osy přibližně 18 m, maximální poloměr rotoru
+                    přibližně 8,5 m). Bez technického listu není toto měřítko potvrzené. Carport je vlastní schematická
+                    reference s délkou 69,41 m, nikoliv přesný CAD model. Poloha turbíny není návrhem umístění v areálu.
+                </p>
+                <p class="note">Pro výpočet 10kW turbíny je nutná její výkonová křivka, potvrzené rozměry a vítr ve
+                    výšce osy rotoru včetně vlivu okolní zástavby.</p>
+            </section>
+        </div>
+        <footer>3D model: <a href="https://sketchfab.com/cthvlab">cthvlab</a>, <a
+                href="https://sketchfab.com/3d-models/um-windmill-10-kw-264437b32d9e46b4817d63e128cb61a0">UM Windmill 10
+                kW</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Změny: měřítko,
+            osvětlení, zobrazení a srovnávací scéna. Zdroj energetických údajů: týmový Excel, list Větrná elektrárna,
+            H2, AI4 a U88; model FVE z projektu UOZ.</footer>
+    </main>
+    <script src="viewer.js" defer></script>
+</body>
+
+</html>
