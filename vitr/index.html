@@ -5,6 +5,55 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Větrná turbína | UOZ FEKT</title>
+    <script>
+        // Sdílený motiv hlavní stránky UOZ (funguje i v samostatném okně).
+        (() => {
+            function readTheme() {
+                try {
+                    if (parent !== window) {
+                        const theme = parent.document.documentElement.dataset.theme;
+                        if (theme === 'light' || theme === 'dark') return theme;
+                    }
+                } catch (_) {}
+                try {
+                    const theme = localStorage.getItem('uoz-theme');
+                    if (theme === 'light' || theme === 'dark') return theme;
+                } catch (_) {}
+                return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            function applyTheme() {
+                const theme = readTheme();
+                document.documentElement.dataset.theme = theme;
+                // Oba existující prohlížeče používají globální WebGL kontext gl
+                // a funkci draw(). Neměníme viewer.js ani materiály modelu.
+                try {
+                    if (typeof gl !== 'undefined' && gl) {
+                        gl.clearColor(...(theme === 'dark'
+                            ? [0.09, 0.15, 0.20, 1]
+                            : [0.79, 0.85, 0.89, 1]));
+                        if (typeof draw === 'function') draw();
+                    }
+                } catch (_) {}
+            }
+            applyTheme();
+            document.addEventListener('DOMContentLoaded', applyTheme);
+            window.addEventListener('pageshow', applyTheme);
+            window.addEventListener('storage', e => {
+                if (e.key === 'uoz-theme' || e.key === null) applyTheme();
+            });
+            const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+            if (systemTheme.addEventListener) systemTheme.addEventListener('change', applyTheme);
+            else if (systemTheme.addListener) systemTheme.addListener(applyTheme);
+            // Okamžitá synchronizace i bez přístupu k localStorage.
+            try {
+                if (parent !== window) {
+                    new MutationObserver(applyTheme).observe(parent.document.documentElement, {
+                        attributes: true, attributeFilter: ['data-theme']
+                    });
+                }
+            } catch (_) {}
+        })();
+    </script>
     <style>
         :root {
             color-scheme: light;
@@ -209,6 +258,31 @@
                 min-height: 320px
             }
         }
+
+        /* Motiv synchronizovaný s hlavní stránkou UOZ. */
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --navy: #10232e;
+            --teal: #80e2c6;
+            --muted: #b6c8d2;
+        }
+        [data-theme="dark"] body { background: #10232e; color: #e3edf3; }
+        [data-theme="dark"] .metric,
+        [data-theme="dark"] .panel { background: #172f3d; border-color: #36515e; }
+        [data-theme="dark"] .viewer { background: #172633; border-color: #36515e; }
+        [data-theme="dark"] .overlay { background: #10232eee; color: #dce8ee; }
+        [data-theme="dark"] .controls { background: #172f3d; border-top-color: #36515e; }
+        [data-theme="dark"] button { background: #203d4b; color: #e3edf3; border-color: #54717e; }
+        [data-theme="dark"] button:hover,
+        [data-theme="dark"] button:focus-visible { background: #2b5360; border-color: #80e2c6; }
+        [data-theme="dark"] button:focus-visible { outline: 2px solid #80e2c6; outline-offset: 2px; }
+        [data-theme="dark"] input { accent-color: #65cfad; }
+        [data-theme="dark"] p.note { color: var(--muted); }
+        [data-theme="dark"] td,
+        [data-theme="dark"] th { border-bottom-color: #36515e; }
+        [data-theme="dark"] a { color: #80e2c6; }
+        [data-theme="dark"] #error { color: #ffd1b7; background: #492d28; }
+        /* Půdorys SVG ponecháváme čitelný v jeho původních barvách. */
     </style>
 </head>
 
