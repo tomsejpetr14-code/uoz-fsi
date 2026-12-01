@@ -9,7 +9,7 @@
     <title>Solární carport FEKT | UOZ FSI VUT</title>
     <script>
         (() => {
-            let t; try { t = localStorage.getItem('uoz-theme'); } catch (_) { }
+            let t; try {t = localStorage.getItem('uoz-theme');} catch (_) { }
             if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             document.documentElement.dataset.theme = t;
         })();
@@ -1418,8 +1418,7 @@
                     </figcaption>
                 </figure>
             </div>
-            <details class="technical-details">
-            </details>
+            
             <div class="cards three">
                 <article><b>4 484 m²</b><span>celková plocha parkoviště</span></article>
                 <article><b>106</b><span>řešených stání</span></article>
@@ -1439,7 +1438,7 @@
             <p class="formula">E<sub>rok</sub> = (127 993,30 / 28) × 365 = 1 668 484 kWh; P̄ = E<sub>rok</sub> / 8 760.
             </p>
             <div class="chart">
-                <h3>Měsíční bilance spotřeby a výroby FVE</h3>
+                <h3>Bilance spotřeby a výroby FVE v jednotlivých měsících</h3>
                 <svg aria-label="Měsíční odhad spotřeby a výroby FVE" id="monthlyBalance" role="img"
                     viewbox="0 0 760 290">
                 </svg>
@@ -1707,13 +1706,12 @@
                     <p>Roční výroba jedné turbíny byla odhadnuta dvěma metodami: histogram rychlostí ERA5 a výkonová
                         křivka SD6 dávají 1,51 MWh/rok; Weibullovo rozdělení (k = 2,12; A = 3,36 m/s) a tatáž výkonová
                         křivka dávají 1,46 MWh/rok. Pro porovnání používáme Weibullův výsledek.</p>
-                    <p>Následující interaktivní model porovnává instalovaný výkon a roční výrobu při různém počtu
-                        turbín. Vstupní data nejsou místním měřením ve výšce rotoru; skutečná výroba může být odlišná.
-                    </p>
+                    
                     <iframe height="1000" id="windFrame" loading="lazy" src="vitr/index.html"
                         style="display:block;width:100%;border:0;border-radius:12px;"
                         title="Interaktivní energetické srovnání větrných turbín" width="100%"></iframe>
-                    <p class="muted">Zdroj: týmový Excel, list Vítr (U88, X88).<a href="vitr/index.html" rel="noopener" target="_blank">Otevřít
+                    <p class="muted"><a href="vitr/index.html" rel="noopener"
+                            target="_blank">Otevřít
                             samostatně</a>.</p>
                 </article>
                 <article>
@@ -1735,10 +1733,10 @@
                             ověřit. Dále posoudit bivalenci, teplotní spád, hluk, odmrazování a zimní nesoulad s FVE.
                         </p>
                     </details>
-                    
+
                 </article>
             </div>
-            <div class="note">MWh tepla a MWh elektřiny nejsou ekonomicky zaměnitelné; Priorita: FVE bez baterie, příprava nabíjení, TČ jen po tepelném auditu.</div>
+            <div class="note">MWh tepla a MWh elektřiny nejsou ekonomicky zaměnitelné.</div>
         </section>
         <section id="navrh">
             <div class="eyebrow">04 / Technické řešení</div>
@@ -1763,11 +1761,7 @@
                         <summary>Rozměry, moduly a střídače</summary>
                         <p>Při rastru 60 × 3 moduly na střechu zabírají samotné panely 68,04 × 5,286 m. Po započtení
                             20mm
-                            dilatačních mezer však délka dosahuje 69,22 m ještě před okrajovými odstupy. Základní
-                            varianta
-                            se 720 moduly je proto cílová a vyžaduje mírné prodloužení konstrukce; při striktním
-                            zachování
-                            délky 69 m by bylo nutné ubrat jeden sloupec na 708 modulů (329,22 kWp).</p>
+                            dilatačních mezer však délka dosahuje 69,22 m ještě před okrajovými odstupy.</p>
                         <p>Použity jsou moduly Trina TSM-465 NEG9R.28 (465 Wp, účinnost ~23,3 %, 21 kg/ks, celkem 15,12
                             t) v
                             kombinaci se čtyřmi střídači GoodWe GW80K-MT (celkem 320 kW AC, poměr DC/AC 1,046). Přesné
@@ -1776,7 +1770,7 @@
                         <p>Orientační rozměr každé střechy je 69 × 5,5 m, celková plocha střech 1 518 m². Plocha 720
                             panelů je 1 439 m².</p>
                     </details>
-                    
+
                 </div>
             </div>
             <div class="model-3d" style="margin: 24px 0;">
@@ -1852,8 +1846,7 @@
             <p>Severovýchodní panely využívají více ranního slunce, jihozápadní panely především odpoledního. Kombinace
                 obou orientací pomáhá rozložit výrobu do širší části dne. Nejvíce elektřiny očekáváme v letních
                 měsících.</p>
-            <p class="muted">Hodnota 307 MWh/rok je předběžný týmový odhad. Vstupní údaje o ozáření pro přesnou lokalitu
-                parkoviště dosud nejsou nezávisle ověřeny.</p>
+            <p class="muted">Hodnota 307 MWh/rok je předběžný týmový odhad.</p>
             <details>
                 <summary>Jak byla výroba vypočtena?</summary>
                 <p>Pro každou orientaci se měsíční množství slunečního záření vynásobí celkovou plochou panelů, jejich
@@ -2719,7 +2712,8 @@
                 </div>
                 <div class="econ-buttons"><button class="btn secondary" data-en="1" type="button">1 turbína</button>
                     <button class="btn secondary" data-en="56" type="button">Stejný výkon (56)</button> <button
-                        class="btn secondary" data-en="211" type="button">Stejná výroba (211)</button></div>
+                        class="btn secondary" data-en="211" type="button">Stejná výroba (211)</button>
+                </div>
                 <div class="chart">
                     <h3>Porovnání investic</h3>
                     <div class="econ-bars" id="wBars"></div>
@@ -3056,7 +3050,7 @@
     </main>
     <footer>UOZ · FSI VUT Brno · 2026 · Studentská studie · <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Zpět
             nahoru</a></footer>
-    <script>(() => { const $ = id => document.getElementById(id), F = (v, d = 1) => Number.isFinite(v) ? v.toLocaleString('cs-CZ', { minimumFractionDigits: d, maximumFractionDigits: d }) : 'nenastane'; const ids = ['cap', 'gen', 'own', 'price', 'export', 'opex', 'grant', 'disc']; const sets = [[20137568, 276.267377, 70, 3.5, .5, 1.5, 0, 5], [16783928, 306.963752, 85, 5, 1, 1.2, 0, 5], [13521812, 337.660128, 95, 6, 1.5, 1, 0, 5]]; function preset(i) { ids.forEach((id, j) => $(id).value = sets[i][j]); $('preset').value = i; run() } function run() { let v = ids.map(id => { const el = $(id); return Math.max(+el.min, Math.min(+el.max, Number(el.value) || 0)) }); const [c, g, s, p, x, o, h, r] = v; const cap = c, init = cap * (1 - h / 100), rate = r / 100, cash = [-init], cum = [-init], dis = [-init]; for (let y = 1; y <= 25; y++) { cash[y] = g * 1000 * Math.pow(.996, y - 1) * (s / 100 * p + (1 - s / 100) * x) - cap * o / 100 - (y === 13 ? 600000 : 0); cum[y] = cum[y - 1] + cash[y]; dis[y] = dis[y - 1] + cash[y] / Math.pow(1 + rate, y) } function pb(arr) { if (arr[0] >= 0) return 0; for (let i = 1; i < arr.length; i++)if (arr[i] >= 0 && arr[i - 1] < 0) return i - 1 - arr[i - 1] / (arr[i] - arr[i - 1]); return NaN } function npv(q) { return cash.reduce((a, b, i) => a + b / Math.pow(1 + q, i), 0) } let irr = NaN, l = -.95, u = 5; if (init > 0 && npv(l) * npv(u) < 0) { for (let i = 0; i < 80; i++) { let m = (l + u) / 2; if (npv(l) * npv(m) > 0) l = m; else u = m } irr = (l + u) / 2 * 100 } const stats = [[F(cash[1], 0) + ' Kč', 'Čistý CF v 1. roce'], [F(dis[25], 0) + ' Kč', 'NPV · 25 let'], [F(irr, 2) + (Number.isFinite(irr) ? ' %' : ''), 'IRR (orientační kořen)'], [cash[1] > 0 ? F(init / cash[1]) + ' let' : 'nenastane', 'Prostá I / CF₁'], [Number.isFinite(pb(cum)) ? F(pb(cum)) + ' let' : 'nenastane', 'Kumulativní návratnost'], [Number.isFinite(pb(dis)) ? F(pb(dis)) + ' let' : 'nenastane', 'Diskontovaná návratnost']]; $('result').innerHTML = stats.map(([a, b]) => `<article><b>${a}</b><span>${b}</span></article>`).join(''); const top = 20, bottom = 240, left = 105, right = 735, min = Math.min(0, ...cum, ...dis) / 1e6, max = Math.max(0, ...cum, ...dis) / 1e6, range = Math.max(1, max - min), Y = t => bottom - (t / 1e6 - min) / range * (bottom - top), X = i => left + (right - left) * i / 25; let svg = `<svg viewBox="0 0 760 290" role="img" aria-label="Graf kumulativních a diskontovaných peněžních toků, koruny"><text class="axis" x="8" y="14">Kč</text>`; for (let i = 0; i <= 4; i++) { let val = min + range * i / 4, y = Y(val * 1e6); svg += `<line x1="${left}" x2="${right}" y1="${y}" y2="${y}" stroke="#dce4e9"/><text x="99" y="${y + 4}" text-anchor="end" class="axis">${F(val * 1e6, 0)}</text>` } svg += `<line x1="${left}" x2="${right}" y1="${Y(0)}" y2="${Y(0)}" stroke="#708492" stroke-dasharray="5 4"/>`; for (let i = 0; i <= 25; i += 5)svg += `<text class="axis" x="${X(i)}" y="257" text-anchor="middle">${i}</text>`; for (const [arr, col] of [[cum, '#168569'], [dis, '#345c81']]) { svg += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${arr.map((t, i) => X(i) + ',' + Y(t)).join(' ')}"/>`; arr.forEach((t, i) => svg += `<circle cx="${X(i)}" cy="${Y(t)}" r="3" fill="${col}"><title>Rok ${i}: ${F(t, 0)} Kč</title></circle>`) } svg += '<text x="65" y="281" fill="#168569" font-size="13">● Kumulativní</text><text x="250" y="281" fill="#345c81" font-size="13">● Diskontovaný</text><text x="735" y="281" text-anchor="end" class="axis">rok</text></svg>'; $('cashchart').innerHTML = svg; $('cashTable').innerHTML = '<div class="tablewrap"><table><thead><tr><th>Rok</th><th>CF [Kč]</th><th>Kumulativní [Kč]</th><th>Diskontovaný kum. [Kč]</th></tr></thead><tbody>' + cash.map((v, i) => `<tr><th>${i}</th><td>${F(v, 0)}</td><td>${F(cum[i], 0)}</td><td>${F(dis[i], 0)}</td></tr>`).join('') + '</tbody></table></div>' } ids.forEach(id => $(id).addEventListener('input', run)); $('preset').addEventListener('change', e => preset(+e.target.value)); $('reset').addEventListener('click', () => preset(1)); $('copyEmail')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText($('emailText').textContent); $('copyStatus').textContent = ' Zkopírováno.' } catch (e) { const r = document.createRange(); r.selectNodeContents($('emailText')); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); $('copyStatus').textContent = ' Text označen; použijte Ctrl+C.' } }); run(); if ('IntersectionObserver' in window) { const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id)) } }), { rootMargin: '-20% 0px -65% 0px' }); document.querySelectorAll('main section').forEach(s => obs.observe(s)) } })();</script>
+    <script>(() => {const $ = id => document.getElementById(id), F = (v, d = 1) => Number.isFinite(v) ? v.toLocaleString('cs-CZ', {minimumFractionDigits: d, maximumFractionDigits: d}) : 'nenastane'; const ids = ['cap', 'gen', 'own', 'price', 'export', 'opex', 'grant', 'disc']; const sets = [[20137568, 276.267377, 70, 3.5, .5, 1.5, 0, 5], [16783928, 306.963752, 85, 5, 1, 1.2, 0, 5], [13521812, 337.660128, 95, 6, 1.5, 1, 0, 5]]; function preset(i) {ids.forEach((id, j) => $(id).value = sets[i][j]); $('preset').value = i; run()} function run() {let v = ids.map(id => {const el = $(id); return Math.max(+el.min, Math.min(+el.max, Number(el.value) || 0))}); const [c, g, s, p, x, o, h, r] = v; const cap = c, init = cap * (1 - h / 100), rate = r / 100, cash = [-init], cum = [-init], dis = [-init]; for (let y = 1; y <= 25; y++) {cash[y] = g * 1000 * Math.pow(.996, y - 1) * (s / 100 * p + (1 - s / 100) * x) - cap * o / 100 - (y === 13 ? 600000 : 0); cum[y] = cum[y - 1] + cash[y]; dis[y] = dis[y - 1] + cash[y] / Math.pow(1 + rate, y)} function pb(arr) {if (arr[0] >= 0) return 0; for (let i = 1; i < arr.length; i++)if (arr[i] >= 0 && arr[i - 1] < 0) return i - 1 - arr[i - 1] / (arr[i] - arr[i - 1]); return NaN} function npv(q) {return cash.reduce((a, b, i) => a + b / Math.pow(1 + q, i), 0)} let irr = NaN, l = -.95, u = 5; if (init > 0 && npv(l) * npv(u) < 0) {for (let i = 0; i < 80; i++) {let m = (l + u) / 2; if (npv(l) * npv(m) > 0) l = m; else u = m} irr = (l + u) / 2 * 100} const stats = [[F(cash[1], 0) + ' Kč', 'Čistý CF v 1. roce'], [F(dis[25], 0) + ' Kč', 'NPV · 25 let'], [F(irr, 2) + (Number.isFinite(irr) ? ' %' : ''), 'IRR (orientační kořen)'], [cash[1] > 0 ? F(init / cash[1]) + ' let' : 'nenastane', 'Prostá I / CF₁'], [Number.isFinite(pb(cum)) ? F(pb(cum)) + ' let' : 'nenastane', 'Kumulativní návratnost'], [Number.isFinite(pb(dis)) ? F(pb(dis)) + ' let' : 'nenastane', 'Diskontovaná návratnost']]; $('result').innerHTML = stats.map(([a, b]) => `<article><b>${a}</b><span>${b}</span></article>`).join(''); const top = 20, bottom = 240, left = 105, right = 735, min = Math.min(0, ...cum, ...dis) / 1e6, max = Math.max(0, ...cum, ...dis) / 1e6, range = Math.max(1, max - min), Y = t => bottom - (t / 1e6 - min) / range * (bottom - top), X = i => left + (right - left) * i / 25; let svg = `<svg viewBox="0 0 760 290" role="img" aria-label="Graf kumulativních a diskontovaných peněžních toků, koruny"><text class="axis" x="8" y="14">Kč</text>`; for (let i = 0; i <= 4; i++) {let val = min + range * i / 4, y = Y(val * 1e6); svg += `<line x1="${left}" x2="${right}" y1="${y}" y2="${y}" stroke="#dce4e9"/><text x="99" y="${y + 4}" text-anchor="end" class="axis">${F(val * 1e6, 0)}</text>`} svg += `<line x1="${left}" x2="${right}" y1="${Y(0)}" y2="${Y(0)}" stroke="#708492" stroke-dasharray="5 4"/>`; for (let i = 0; i <= 25; i += 5)svg += `<text class="axis" x="${X(i)}" y="257" text-anchor="middle">${i}</text>`; for (const [arr, col] of [[cum, '#168569'], [dis, '#345c81']]) {svg += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${arr.map((t, i) => X(i) + ',' + Y(t)).join(' ')}"/>`; arr.forEach((t, i) => svg += `<circle cx="${X(i)}" cy="${Y(t)}" r="3" fill="${col}"><title>Rok ${i}: ${F(t, 0)} Kč</title></circle>`)} svg += '<text x="65" y="281" fill="#168569" font-size="13">● Kumulativní</text><text x="250" y="281" fill="#345c81" font-size="13">● Diskontovaný</text><text x="735" y="281" text-anchor="end" class="axis">rok</text></svg>'; $('cashchart').innerHTML = svg; $('cashTable').innerHTML = '<div class="tablewrap"><table><thead><tr><th>Rok</th><th>CF [Kč]</th><th>Kumulativní [Kč]</th><th>Diskontovaný kum. [Kč]</th></tr></thead><tbody>' + cash.map((v, i) => `<tr><th>${i}</th><td>${F(v, 0)}</td><td>${F(cum[i], 0)}</td><td>${F(dis[i], 0)}</td></tr>`).join('') + '</tbody></table></div>'} ids.forEach(id => $(id).addEventListener('input', run)); $('preset').addEventListener('change', e => preset(+e.target.value)); $('reset').addEventListener('click', () => preset(1)); $('copyEmail')?.addEventListener('click', async () => {try {await navigator.clipboard.writeText($('emailText').textContent); $('copyStatus').textContent = ' Zkopírováno.'} catch (e) {const r = document.createRange(); r.selectNodeContents($('emailText')); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); $('copyStatus').textContent = ' Text označen; použijte Ctrl+C.'} }); run(); if ('IntersectionObserver' in window) {const obs = new IntersectionObserver(es => es.forEach(e => {if (e.isIntersecting) {document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id))} }), {rootMargin: '-20% 0px -65% 0px'}); document.querySelectorAll('main section').forEach(s => obs.observe(s))} })();</script>
     <script>
         (() => {
             const button = document.getElementById('theme-toggle');
@@ -3070,34 +3064,34 @@
             button.addEventListener('click', () => {
                 const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
                 document.documentElement.dataset.theme = next;
-                try { localStorage.setItem('uoz-theme', next); } catch (_) { }
+                try {localStorage.setItem('uoz-theme', next);} catch (_) { }
                 sync();
             });
             sync();
         })();
     </script>
     <script>(() => {
-            const $ = id => document.getElementById(id), num = id => Number($(id).value), f = (v, d = 0) => v.toLocaleString('cs-CZ', { minimumFractionDigits: d, maximumFractionDigits: d }), kc = v => f(v) + ' Kč', pay = (i, n) => n > 0 ? f(i / n, 1) + ' let' : 'Nenastane', set = (id, v) => $(id).textContent = v;
+            const $ = id => document.getElementById(id), num = id => Number($(id).value), f = (v, d = 0) => v.toLocaleString('cs-CZ', {minimumFractionDigits: d, maximumFractionDigits: d}), kc = v => f(v) + ' Kč', pay = (i, n) => n > 0 ? f(i / n, 1) + ' let' : 'Nenastane', set = (id, v) => $(id).textContent = v;
             const gen = 306963.752, windGen = 1461.12353452838, thermalCap = 31685500, hpCap = 5650000, baseCap = 15258116;
-            function bars(id, rows, fmt = kc) { const m = id === 'fBreak' ? Math.max(1, rows.reduce((a, r) => a + Math.abs(r[1]), 0)) : Math.max(1, ...rows.map(r => Math.abs(r[1]))); $(id).innerHTML = rows.map(([name, v, col]) => `<div class="econ-bar-label"><span>${name}</span><strong>${fmt(v)}${id === 'fBreak' ? ' · ' + f(100 * v / m, 1) + ' %' : ''}</strong></div><div class="econ-track"><i class="${col || ''}" style="width:${100 * Math.abs(v) / m}%"></i></div>`).join('') }
-            function trend(cap, net, grant) { const a = Array.from({ length: 26 }, (_, i) => -cap + i * net), b = Array.from({ length: 26 }, (_, i) => -cap * (1 - grant) + i * net), lo = Math.min(0, ...a, ...b), hi = Math.max(0, ...a, ...b), x = i => 115 + i * 24.6, y = v => 225 - (v - lo) / Math.max(1, hi - lo) * 200; let out = '<text x="8" y="14" class="axis">Kč</text>'; for (let i = 0; i < 5; i++) { let v = lo + (hi - lo) * i / 4; out += `<line x1="115" x2="730" y1="${y(v)}" y2="${y(v)}" stroke="#dce4e9"/><text x="108" y="${y(v) + 4}" text-anchor="end" class="axis">${f(v)}</text>` } for (let i = 0; i <= 25; i += 5)out += `<text x="${x(i)}" y="245" text-anchor="middle" class="axis">${i}</text>`; out += `<line x1="115" x2="730" y1="${y(0)}" y2="${y(0)}" stroke="#708492" stroke-dasharray="4 4"/>`; for (const [arr, col] of [[a, '#345c81'], [b, '#168569']]) out += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${arr.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>`; out += '<text x="115" y="264" class="axis">● Bez dotace</text><text x="350" y="264" class="axis">● S dotací (zelená)</text><text x="730" y="264" text-anchor="end" class="axis">rok</text>'; $('fTrend').innerHTML = out; }
+            function bars(id, rows, fmt = kc) {const m = id === 'fBreak' ? Math.max(1, rows.reduce((a, r) => a + Math.abs(r[1]), 0)) : Math.max(1, ...rows.map(r => Math.abs(r[1]))); $(id).innerHTML = rows.map(([name, v, col]) => `<div class="econ-bar-label"><span>${name}</span><strong>${fmt(v)}${id === 'fBreak' ? ' · ' + f(100 * v / m, 1) + ' %' : ''}</strong></div><div class="econ-track"><i class="${col || ''}" style="width:${100 * Math.abs(v) / m}%"></i></div>`).join('')}
+            function trend(cap, net, grant) {const a = Array.from({length: 26}, (_, i) => -cap + i * net), b = Array.from({length: 26}, (_, i) => -cap * (1 - grant) + i * net), lo = Math.min(0, ...a, ...b), hi = Math.max(0, ...a, ...b), x = i => 115 + i * 24.6, y = v => 225 - (v - lo) / Math.max(1, hi - lo) * 200; let out = '<text x="8" y="14" class="axis">Kč</text>'; for (let i = 0; i < 5; i++) {let v = lo + (hi - lo) * i / 4; out += `<line x1="115" x2="730" y1="${y(v)}" y2="${y(v)}" stroke="#dce4e9"/><text x="108" y="${y(v) + 4}" text-anchor="end" class="axis">${f(v)}</text>`} for (let i = 0; i <= 25; i += 5)out += `<text x="${x(i)}" y="245" text-anchor="middle" class="axis">${i}</text>`; out += `<line x1="115" x2="730" y1="${y(0)}" y2="${y(0)}" stroke="#708492" stroke-dasharray="4 4"/>`; for (const [arr, col] of [[a, '#345c81'], [b, '#168569']]) out += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${arr.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>`; out += '<text x="115" y="264" class="axis">● Bez dotace</text><text x="350" y="264" class="axis">● S dotací (zelená)</text><text x="730" y="264" text-anchor="end" class="axis">rok</text>'; $('fTrend').innerHTML = out;}
             function update() {
-                document.querySelectorAll('#ekonomika input[type=range]').forEach(el => { const step = +el.step; set(el.id + 'Out', f(+el.value, step < 1 ? 1 : 0) + (el.dataset.unit ? ' ' + el.dataset.unit : '')) });
+                document.querySelectorAll('#ekonomika input[type=range]').forEach(el => {const step = +el.step; set(el.id + 'Out', f(+el.value, step < 1 ? 1 : 0) + (el.dataset.unit ? ' ' + el.dataset.unit : ''))});
                 const own = num('eOwn') / 100, price = num('ePrice'), ex = num('eExport'), gross = gen * (own * price + (1 - own) * ex), batt = $('eBat').checked ? 2662500 : 0, ev = $('eEv').checked ? 625000 : 0, reserve = (baseCap + batt + ev) * .1, cap = baseCap + batt + ev + reserve, op = cap * num('eOpex') / 100, net = gross - op, grant = num('eGrant') / 100;
-                for (const [id, val] of Object.entries({ fCap: kc(cap), fNet: kc(net), fPay: pay(cap, net), fGrantCap: kc(cap * (1 - grant)), fGrantPay: pay(cap * (1 - grant), net), fGross: kc(gross) })) set(id, val);
+                for (const [id, val] of Object.entries({fCap: kc(cap), fNet: kc(net), fPay: pay(cap, net), fGrantCap: kc(cap * (1 - grant)), fGrantPay: pay(cap * (1 - grant), net), fGross: kc(gross)})) set(id, val);
                 bars('fBreak', [['Nosná konstrukce', 8905000], ['Fotovoltaická technologie', 6353116, 'green'], ['Baterie', batt, 'gold'], ['Nabíjení', ev], ['Rezerva', reserve]]);
                 $('fAnnual').innerHTML = [['Roční výroba', f(gen, 0) + ' kWh'], ['Předpoklad vlastního využití', f(own * 100) + ' %'], ['Přímo využitá elektřina – scénář', f(gen * own) + ' kWh'], ['Přebytek – scénář', f(gen * (1 - own)) + ' kWh'], ['Úspora za nákup elektřiny', kc(gen * own * price)], ['Příjem za přebytky', kc(gen * (1 - own) * ex)], ['Provozní náklady', kc(op)]].map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join(''); trend(cap, net, grant);
                 const heatPrice = num('eHeatPrice') * 3.6, thUsed = 804.96 * num('eHeatUse') / 100, thNet = thUsed * heatPrice - thermalCap * num('eThOpex') / 100, thGrant = num('eThGrant') / 100;
-                for (const [id, val] of Object.entries({ thCap: kc(thermalCap), thNet: kc(thNet), thPay: pay(thermalCap, thNet), thUsed: f(thUsed, 2) + ' MWh', thGrantCap: kc(thermalCap * (1 - thGrant)), thGrantPay: pay(thermalCap * (1 - thGrant), thNet) })) set(id, val);
+                for (const [id, val] of Object.entries({thCap: kc(thermalCap), thNet: kc(thNet), thPay: pay(thermalCap, thNet), thUsed: f(thUsed, 2) + ' MWh', thGrantCap: kc(thermalCap * (1 - thGrant)), thGrantPay: pay(thermalCap * (1 - thGrant), thNet)})) set(id, val);
                 bars('thBars', [['Zvolená FVE', cap, 'green'], ['Fototermika', thermalCap, 'gold']]);
-                const n = num('eWindN'), w = (n) => { let c = n * 1550000, e = n * windGen, net = e * (own * price + (1 - own) * ex) - c * num('eWindOpex') / 100; return [c, e, net] }; const [wc, we, wn] = w(n);
-                for (const [id, val] of Object.entries({ wCap: kc(wc), wProd: f(we / 1000, 2) + ' MWh', wNet: kc(wn), wPay: pay(wc, wn), wRatio: f(wc / cap, 2) + '×', wArea: f(n * 28 * 28) + ' m²' })) set(id, val); bars('wBars', [['Zvolená FVE', cap, 'green'], [n + '× SD6', wc]]); bars('wPowerBars', [['FVE – DC', 334.8, 'green'], [n + '× SD6', n * 6]], v => f(v, 1) + ' kW'); bars('wEnergyBars', [['FVE', gen / 1000, 'green'], [n + '× SD6', we / 1000]], v => f(v, 2) + ' MWh');
+                const n = num('eWindN'), w = (n) => {let c = n * 1550000, e = n * windGen, net = e * (own * price + (1 - own) * ex) - c * num('eWindOpex') / 100; return [c, e, net]}; const [wc, we, wn] = w(n);
+                for (const [id, val] of Object.entries({wCap: kc(wc), wProd: f(we / 1000, 2) + ' MWh', wNet: kc(wn), wPay: pay(wc, wn), wRatio: f(wc / cap, 2) + '×', wArea: f(n * 28 * 28) + ' m²'})) set(id, val); bars('wBars', [['Zvolená FVE', cap, 'green'], [n + '× SD6', wc]]); bars('wPowerBars', [['FVE – DC', 334.8, 'green'], [n + '× SD6', n * 6]], v => f(v, 1) + ' kW'); bars('wEnergyBars', [['FVE', gen / 1000, 'green'], [n + '× SD6', we / 1000]], v => f(v, 2) + ' MWh');
                 const q = num('eHpQ'), scop = num('eScop'), el = q / scop, elCost = el * 1000 * num('eHpPrice'), avoided = q * heatPrice, hpNet = avoided - elCost - hpCap * num('eHpOpex') / 100;
-                for (const [id, val] of Object.entries({ hpCap: kc(hpCap), hpNet: kc(hpNet), hpPay: pay(hpCap, hpNet), hpEl: f(el, 1) + ' MWh', hpUnit: f(num('eHpPrice') / scop, 2) + ' Kč/kWh', hpGrantPay: pay(hpCap * (1 - num('eHpGrant') / 100), hpNet) })) set(id, val); bars('hpBars', [['Horkovod – nahrazené teplo', avoided], ['Tepelná čerpadla – elektřina', elCost, 'green']]);
-                const rows = [[batt && ev ? 'Kompletní FVE carport' : batt ? 'FVE + baterie' : ev ? 'FVE + nabíjení' : 'Základní FVE', cap, gen / 1000, 'el.', net], ['Fototermický carport', thermalCap, 804.96, 'tep.', thNet], ...[1, 56, 211].map(i => { let [c, e, n] = w(i); return [i + '× větrná turbína', c, e / 1000, 'el.', n] }), ['2 tepelná čerpadla', hpCap, q, 'tep.', hpNet]]; $('eSummary').innerHTML = rows.map(([a, c, e, u, n]) => `<tr><th scope="row">${a}</th><td>${kc(c)}</td><td>${f(e, 2)} MWh ${u}</td><td>${kc(n)}</td><td>${pay(c, n)}</td></tr>`).join('');
+                for (const [id, val] of Object.entries({hpCap: kc(hpCap), hpNet: kc(hpNet), hpPay: pay(hpCap, hpNet), hpEl: f(el, 1) + ' MWh', hpUnit: f(num('eHpPrice') / scop, 2) + ' Kč/kWh', hpGrantPay: pay(hpCap * (1 - num('eHpGrant') / 100), hpNet)})) set(id, val); bars('hpBars', [['Horkovod – nahrazené teplo', avoided], ['Tepelná čerpadla – elektřina', elCost, 'green']]);
+                const rows = [[batt && ev ? 'Kompletní FVE carport' : batt ? 'FVE + baterie' : ev ? 'FVE + nabíjení' : 'Základní FVE', cap, gen / 1000, 'el.', net], ['Fototermický carport', thermalCap, 804.96, 'tep.', thNet], ...[1, 56, 211].map(i => {let [c, e, n] = w(i); return [i + '× větrná turbína', c, e / 1000, 'el.', n]}), ['2 tepelná čerpadla', hpCap, q, 'tep.', hpNet]]; $('eSummary').innerHTML = rows.map(([a, c, e, u, n]) => `<tr><th scope="row">${a}</th><td>${kc(c)}</td><td>${f(e, 2)} MWh ${u}</td><td>${kc(n)}</td><td>${pay(c, n)}</td></tr>`).join('');
             }
-            document.querySelectorAll('#ekonomika .econ-panel input').forEach(el => el.addEventListener('input', update)); document.querySelectorAll('[data-en]').forEach(b => b.addEventListener('click', () => { $('eWindN').value = b.dataset.en; update() })); update();
-            const frame = $('windFrame'); if (frame) { let obs; function fitFrame() { try { const main = frame.contentDocument.querySelector('main'); if (!main) return; const fit = () => { let h = Math.ceil(main.getBoundingClientRect().height) + 4; if (Math.abs(frame.clientHeight - h) > 2) frame.style.height = h + 'px' }; obs?.disconnect(); fit(); obs = new ResizeObserver(fit); obs.observe(main) } catch (e) { } } frame.addEventListener('load', fitFrame); if (frame.contentDocument?.readyState === 'complete') fitFrame(); }
+            document.querySelectorAll('#ekonomika .econ-panel input').forEach(el => el.addEventListener('input', update)); document.querySelectorAll('[data-en]').forEach(b => b.addEventListener('click', () => {$('eWindN').value = b.dataset.en; update()})); update();
+            const frame = $('windFrame'); if (frame) {let obs; function fitFrame() {try {const main = frame.contentDocument.querySelector('main'); if (!main) return; const fit = () => {let h = Math.ceil(main.getBoundingClientRect().height) + 4; if (Math.abs(frame.clientHeight - h) > 2) frame.style.height = h + 'px'}; obs?.disconnect(); fit(); obs = new ResizeObserver(fit); obs.observe(main)} catch (e) { } } frame.addEventListener('load', fitFrame); if (frame.contentDocument?.readyState === 'complete') fitFrame();}
         })();</script>
 </body>
 
