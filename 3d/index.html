@@ -1,11 +1,11 @@
-<!doctype html>
-<html lang="cs">
+<!DOCTYPE html>
 
+<html lang="cs">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>3D model | Solární carport FEKT VUT</title>
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>3D model | Solární carport FEKT VUT</title>
+<script>
         // Sdílený motiv hlavní stránky UOZ (funguje i v samostatném okně).
         (() => {
             function readTheme() {
@@ -54,7 +54,7 @@
             } catch (_) { }
         })();
     </script>
-    <style>
+<style>
         :root {
             color-scheme: light;
             --navy: #102d40;
@@ -335,85 +335,70 @@
         /* Půdorys SVG ponecháváme čitelný v jeho původních barvách. */
     </style>
 </head>
-
 <body>
-
-    <main class="wrap">
-        <div class="metrics">
-            <div class="metric"><b>106</b><small>navržených stání</small></div>
-            <div class="metric"><b>720</b><small>panelů / 48 střešních polí</small></div>
-            <div class="metric"><b>3 / 4</b><small>konstrukce / střešní roviny</small></div>
-            <div class="metric"><b>334,8 kWp</b><small>cílový výkon při 465 Wp</small></div>
-        </div>
-        <div class="viewer"><canvas id="view" aria-label="Interaktivní prostorový model solárního parkoviště"></canvas>
-            <div class="overlay" id="status">Načítání 3D geometrie…</div>
-            <div id="error" role="alert"></div><img id="fallback" src="plan.svg"
-                alt="Půdorys navržené sestavy: dvě vnější jednostranné řady a střední dvojitá"
-                style="display:none;width:100%;height:auto;max-height:650px;object-fit:contain;background:#edf3f5">
-            <div class="controls"><button id="iso">3D pohled</button><button id="top">Shora</button><button
-                    id="side">Příčný pohled</button><button id="detail">Detail konstrukce</button><label
-                    style="display:inline-flex; align-items:center; gap:8px;">
+<main class="wrap">
+<div class="metrics">
+<div class="metric"><b>106</b><small>navržených stání</small></div>
+<div class="metric"><b>720</b><small>panelů / 48 střešních polí</small></div>
+<div class="metric"><b>3 / 4</b><small>konstrukce / střešní roviny</small></div>
+<div class="metric"><b>334,8 kWp</b><small>cílový výkon při 465 Wp</small></div>
+</div>
+<div class="viewer"><canvas aria-label="Interaktivní prostorový model solárního parkoviště" id="view"></canvas>
+<div class="overlay" id="status">Načítání 3D geometrie…</div>
+<div id="error" role="alert"></div><img alt="Půdorys navržené sestavy: dvě vnější jednostranné řady a střední dvojitá" id="fallback" src="plan.svg" style="display:none;width:100%;height:auto;max-height:650px;object-fit:contain;background:#edf3f5"/>
+<div class="controls"><button id="iso">3D pohled</button><button id="top">Shora</button><button id="side">Příčný pohled</button><button id="detail">Detail konstrukce</button><label style="display:inline-flex; align-items:center; gap:8px;">
                     Přiblížení
-                    <input id="zoom" type="range" min="0" max="100" value="18" aria-label="Přiblížení modelu"
-                        style="width:140px; cursor:pointer;">
-                </label><label><input id="panels" type="checkbox" checked> Panely</label><label><input id="parking"
-                        type="checkbox" checked> Stání</label><label><input id="chargers" type="checkbox" checked>
+                    <input aria-label="Přiblížení modelu" id="zoom" max="100" min="0" style="width:140px; cursor:pointer;" type="range" value="18"/>
+</label><label><input checked="" id="panels" type="checkbox"/> Panely</label><label><input checked="" id="parking" type="checkbox"/> Stání</label><label><input checked="" id="chargers" type="checkbox"/>
                     Nabíječky</label>
-            </div>
-        </div>
-        <p class="note">Tažením otáčíš model, kolečkem nebo dvěma prsty přibližuješ. Pravým tlačítkem / Shift + tažení
+</div>
+</div>
+<p class="note">Tažením otáčíš model, kolečkem nebo dvěma prsty přibližuješ. Pravým tlačítkem / Shift + tažení
             posouváš pohled. Předvolby kamery obnovují výchozí polohu.</p>
-        <div class="details">
-            <section class="panel">
-                <h2>Dispozice</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Řada</th>
-                            <th>Stání</th>
-                            <th>Panely</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Levá jednostranná</td>
-                            <td>26</td>
-                            <td>180</td>
-                        </tr>
-                        <tr>
-                            <td>Střední oboustranná</td>
-                            <td>54</td>
-                            <td>360</td>
-                        </tr>
-                        <tr>
-                            <td>Pravá jednostranná (otočená)</td>
-                            <td>26</td>
-                            <td>180</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p class="note">12 polí na každé rovině; nominální délka 69,41 m. Dvě modelové jízdní uličky cca 6 m.
-                    Osm schematických AC bodů. Dispozice není geodeticky zaměřená.</p>
-            </section>
-            <section class="panel">
-                <h2>Rozdíl mezi modelem a projektem</h2>
-                <p>3D díly pocházejí z konfigurátoru SoloPort společnosti TOPREGAL. Zachovávají dodavatelskou geometrii:
+<div class="details">
+<section class="panel">
+<h2>Dispozice</h2>
+<table>
+<thead>
+<tr>
+<th>Řada</th>
+<th>Stání</th>
+<th>Panely</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Levá jednostranná</td>
+<td>26</td>
+<td>180</td>
+</tr>
+<tr>
+<td>Střední oboustranná</td>
+<td>54</td>
+<td>360</td>
+</tr>
+<tr>
+<td>Pravá jednostranná (otočená)</td>
+<td>26</td>
+<td>180</td>
+</tr>
+</tbody>
+</table>
+<p class="note">12 polí na každé rovině; nominální délka 69,41 m. Dvě modelové jízdní uličky cca 6 m.
+                    Čtyři dvojité stanice (osm AC bodů). Dispozice není geodeticky zaměřená.</p>
+</section>
+<section class="panel">
+<details><summary>Rozdíl mezi modelem a projektem</summary><p class="note">3D návrh je pouze ilustrační, zachovává geometrii zdroje:
                     sklon přibližně 6,7°, výška přibližně 3,46 m. Projekt UOZ uvažuje sklon 15°, výšku cca 4 m a moduly
-                    465 Wp.</p>
-                <p class="note">Původní dodavatelská pole mají 15 × 420 Wp, tj. při 720 panelech 302,4 kWp. Zobrazených
-                    334,8 kWp je cílová hodnota našeho projektu. Při 48 jednostranných ekvivalentních polích má
-                    dodavatelská konfigurace nominálně 96 stání (2 na pole). Zde vyznačených 106 stání je vlastní
-                    pracovní dispozice, nikoliv potvrzená kapacita systému výrobce; ověřit kolize se sloupy a skutečnou
-                    šířku stání. Před realizací ověřit geometrii, průjezdné profily, spoje, založení a přesnou polohu
-                    sloupů.</p>
-            </section>
-        </div>
-        <footer>Zdroj 3D komponent: <a href="https://www.topregal.cz/cs/solarniho-parkoviste-konfigurator/">TOPREGAL /
+                    465 Wp.</p></details>
+
+</section>
+</div>
+<footer>Zdroj 3D komponent: <a href="https://www.topregal.cz/cs/solarniho-parkoviste-konfigurator/">TOPREGAL /
                 SoloPort – konfigurátor solárního parkoviště</a>. Vlastní sestavení a dispoziční vrstva: projekt UOZ.
             Veřejné použití původních modelových dat podléhá oprávnění držitele práv. Technická vizualizace, nikoliv
             projektová dokumentace.</footer>
-    </main>
-    <script src="viewer.js" defer></script>
+</main>
+<script defer="" src="viewer.js"></script>
 </body>
-
 </html>
