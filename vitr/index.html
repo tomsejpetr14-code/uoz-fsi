@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 
 <html lang="cs">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Větrná turbína | UOZ FEKT</title>
-<script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Větrná turbína | UOZ FEKT</title>
+    <script>
         // Sdílený motiv hlavní stránky UOZ (funguje i v samostatném okně).
         (() => {
             function readTheme() {
@@ -14,11 +15,11 @@
                         const theme = parent.document.documentElement.dataset.theme;
                         if (theme === 'light' || theme === 'dark') return theme;
                     }
-                } catch (_) {}
+                } catch (_) { }
                 try {
                     const theme = localStorage.getItem('uoz-theme');
                     if (theme === 'light' || theme === 'dark') return theme;
-                } catch (_) {}
+                } catch (_) { }
                 return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
             function applyTheme() {
@@ -33,7 +34,7 @@
                             : [0.79, 0.85, 0.89, 1]));
                         if (typeof draw === 'function') draw();
                     }
-                } catch (_) {}
+                } catch (_) { }
             }
             applyTheme();
             document.addEventListener('DOMContentLoaded', applyTheme);
@@ -51,10 +52,10 @@
                         attributes: true, attributeFilter: ['data-theme']
                     });
                 }
-            } catch (_) {}
+            } catch (_) { }
         })();
     </script>
-<style>
+    <style>
         :root {
             color-scheme: light;
             --navy: #102d40;
@@ -266,156 +267,340 @@
             --teal: #80e2c6;
             --muted: #b6c8d2;
         }
-        [data-theme="dark"] body { background: #10232e; color: #e3edf3; }
+
+        [data-theme="dark"] body {
+            background: #10232e;
+            color: #e3edf3;
+        }
+
         [data-theme="dark"] .metric,
-        [data-theme="dark"] .panel { background: #172f3d; border-color: #36515e; }
-        [data-theme="dark"] .viewer { background: #172633; border-color: #36515e; }
-        [data-theme="dark"] .overlay { background: #10232eee; color: #dce8ee; }
-        [data-theme="dark"] .controls { background: #172f3d; border-top-color: #36515e; }
-        [data-theme="dark"] button { background: #203d4b; color: #e3edf3; border-color: #54717e; }
+        [data-theme="dark"] .panel {
+            background: #172f3d;
+            border-color: #36515e;
+        }
+
+        [data-theme="dark"] .viewer {
+            background: #172633;
+            border-color: #36515e;
+        }
+
+        [data-theme="dark"] .overlay {
+            background: #10232eee;
+            color: #dce8ee;
+        }
+
+        [data-theme="dark"] .controls {
+            background: #172f3d;
+            border-top-color: #36515e;
+        }
+
+        [data-theme="dark"] button {
+            background: #203d4b;
+            color: #e3edf3;
+            border-color: #54717e;
+        }
+
         [data-theme="dark"] button:hover,
-        [data-theme="dark"] button:focus-visible { background: #2b5360; border-color: #80e2c6; }
-        [data-theme="dark"] button:focus-visible { outline: 2px solid #80e2c6; outline-offset: 2px; }
-        [data-theme="dark"] input { accent-color: #65cfad; }
-        [data-theme="dark"] p.note { color: var(--muted); }
+        [data-theme="dark"] button:focus-visible {
+            background: #2b5360;
+            border-color: #80e2c6;
+        }
+
+        [data-theme="dark"] button:focus-visible {
+            outline: 2px solid #80e2c6;
+            outline-offset: 2px;
+        }
+
+        [data-theme="dark"] input {
+            accent-color: #65cfad;
+        }
+
+        [data-theme="dark"] p.note {
+            color: var(--muted);
+        }
+
         [data-theme="dark"] td,
-        [data-theme="dark"] th { border-bottom-color: #36515e; }
-        [data-theme="dark"] a { color: #80e2c6; }
-        [data-theme="dark"] #error { color: #ffd1b7; background: #492d28; }
+        [data-theme="dark"] th {
+            border-bottom-color: #36515e;
+        }
+
+        [data-theme="dark"] a {
+            color: #80e2c6;
+        }
+
+        [data-theme="dark"] #error {
+            color: #ffd1b7;
+            background: #492d28;
+        }
+
         /* Půdorys SVG ponecháváme čitelný v jeho původních barvách. */
-    
-        /* Mini-studie: sdílený motiv a responzivní ovládání */
-        .wind-study { margin: 16px 0; }
-        .wind-study h2 { font-size: 21px; }
-        .wind-count { display:grid; grid-template-columns: minmax(0,1fr) 100px; gap: 8px 14px; align-items:center; }
-        .wind-count label { grid-column:1/-1; white-space:normal; padding:0; font-weight:650; }
-        .wind-count input { width:100%; min-width:0; }
-        .wind-count input[type=number] { padding:8px; border:1px solid #9aafb9; border-radius:7px; background:transparent; color:inherit; font:inherit; }
-        .wind-study .metrics { grid-template-columns:repeat(3,minmax(0,1fr)); margin:14px 0; }
-        .wind-study .metric b { font-size:clamp(18px,2.4vw,25px); overflow-wrap:anywhere; }
-        .wind-study .metric { padding:12px; }
-        .wind-actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
-        .wind-bars { margin:14px 0; }
-        .wind-bar-label { display:flex; justify-content:space-between; gap:10px; font-size:13px; }
-        .wind-track { height:12px; border-radius:5px; background:#dce7ec; overflow:hidden; margin:5px 0 12px; }
-        .wind-track i { display:block; height:100%; border-radius:5px; background:#168569; }
-        .wind-track .wind-fill { background:#547fa3; }
-        .wind-table { overflow-x:auto; }
-        .wind-table th,.wind-table td { min-width:90px; }
-        .wind-table th:first-child,.wind-table td:first-child { min-width:130px; }
-        .wind-study .note { white-space:normal; }
-        [data-theme="dark"] .wind-track { background:#304b59; }
-        [data-theme="dark"] .wind-track i { background:#65cfad; }
-        [data-theme="dark"] .wind-track .wind-fill { background:#91bce2; }
-        .viewer canvas { height:clamp(340px,52vw,520px); }
-        @media(max-width:600px) { .wind-study .metrics { grid-template-columns:1fr 1fr; } }
+
+        /* Ministudie: sdílený motiv a responzivní ovládání */
+        .wind-study {
+            margin: 16px 0;
+        }
+
+        .wind-study h2 {
+            font-size: 21px;
+        }
+
+        .wind-count {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 100px;
+            gap: 8px 14px;
+            align-items: center;
+        }
+
+        .wind-count label {
+            grid-column: 1/-1;
+            white-space: normal;
+            padding: 0;
+            font-weight: 650;
+        }
+
+        .wind-count input {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .wind-count input[type=number] {
+            padding: 8px;
+            border: 1px solid #9aafb9;
+            border-radius: 7px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+        }
+
+        .wind-study .metrics {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: 14px 0;
+        }
+
+        .wind-study .metric b {
+            font-size: clamp(18px, 2.4vw, 25px);
+            overflow-wrap: anywhere;
+        }
+
+        .wind-study .metric {
+            padding: 12px;
+        }
+
+        .wind-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .wind-bars {
+            margin: 14px 0;
+        }
+
+        .wind-bar-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .wind-track {
+            height: 12px;
+            border-radius: 5px;
+            background: #dce7ec;
+            overflow: hidden;
+            margin: 5px 0 12px;
+        }
+
+        .wind-track i {
+            display: block;
+            height: 100%;
+            border-radius: 5px;
+            background: #168569;
+        }
+
+        .wind-track .wind-fill {
+            background: #547fa3;
+        }
+
+        .wind-table {
+            overflow-x: auto;
+        }
+
+        .wind-table th,
+        .wind-table td {
+            min-width: 90px;
+        }
+
+        .wind-table th:first-child,
+        .wind-table td:first-child {
+            min-width: 130px;
+        }
+
+        .wind-study .note {
+            white-space: normal;
+        }
+
+        [data-theme="dark"] .wind-track {
+            background: #304b59;
+        }
+
+        [data-theme="dark"] .wind-track i {
+            background: #65cfad;
+        }
+
+        [data-theme="dark"] .wind-track .wind-fill {
+            background: #91bce2;
+        }
+
+        .viewer canvas {
+            height: clamp(340px, 52vw, 520px);
+        }
+
+        @media(max-width:600px) {
+            .wind-study .metrics {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
     </style>
 </head>
-<body>
-<main class="wrap">
-<div class="metrics">
-<div class="metric"><b>2,97 m/s</b><small>průměr větru v týmových datech (10 m)</small></div>
-<div class="metric"><b>6 kW</b><small>SD6 ve výpočtu ze cvičení</small></div>
-<div class="metric"><b>1,46 MWh/rok</b><small>Weibullův odhad pro jednu SD6</small></div>
-</div>
-<div class="viewer"><canvas aria-label="Interaktivní 3D model turbíny a měřítkové srovnání" id="view"></canvas>
-<div class="overlay" id="status">Načítání 3D geometrie…</div>
-<div id="error" role="alert"></div>
-<div id="fallback" style="display:none;padding:25px">WebGL 2 není dostupné. Technické srovnání je uvedeno
-                níže.</div>
-<div class="controls"><button id="iso">Turbína</button><button id="compare">Srovnat s
-                    carportem</button><button id="top">Shora</button><button id="side">Čelní pohled</button><button id="detail">Detail rotoru</button><button aria-label="Přiblížit" id="plus">+</button><button aria-label="Oddálit" id="minus">−</button><label><input checked="" id="animate" type="checkbox"/>
-                    Rotor</label><label>Rychlost animace <input id="speed" max="2" min="0.1" step="0.1" type="range" value="1"/></label><label><input id="reference" type="checkbox"/> Carport</label></div>
-</div>
-<p class="note">Tažením otáčíš model, kolečkem nebo dvěma prsty přibližuješ. Pravým tlačítkem / Shift + tažení
-            posouváš pohled. Rychlost animace není fyzikální simulace větru.</p>
-<section aria-labelledby="wind-title" class="panel wind-study">
-<h2 id="wind-title">Mini-studie: větrná elektrárna jako alternativa k FVE</h2>
-<p>Zvol počet turbín SD6. Model vychází z týmové roční výroby podle Weibulla a z rozpočtu jedné instalace.</p>
-<div class="wind-count">
-<label for="windCount">Počet větrných turbín SD6</label>
-<input id="windCount" max="250" min="1" step="1" type="range" value="1"/>
-<input aria-label="Přesný počet turbín" id="windNumber" max="250" min="1" step="1" type="number" value="1"/>
-</div>
-<div class="wind-actions">
-<button data-wind-count="1" type="button">1 turbína</button>
-<button data-wind-count="10" type="button">10 turbín</button>
-<button data-wind-count="50" type="button">50 turbín</button>
-<button id="windEqual" type="button">Výroba jako FVE</button>
-</div>
-<div aria-live="polite" class="metrics">
-<div class="metric"><b id="windPower">6 kW</b><small>celkový jmenovitý výkon</small></div>
-<div class="metric"><b id="windEnergy">1,46 MWh</b><small>roční výroba (Weibull)</small></div>
-<div class="metric"><b id="windCost">1,55 mil. Kč</b><small>střední odhad investice</small></div>
-<div class="metric"><b id="windShare">0,48 %</b><small>podíl na roční výrobě carportu</small></div>
-<div class="metric"><b id="windLowHigh">1,1–2 mil. Kč</b><small>rozpětí investice</small></div>
-<div class="metric"><b id="windRatio">0,09×</b><small>investice oproti carportu</small></div>
-</div>
-<h2>Roční výroba elektřiny</h2>
-<div aria-label="Porovnání roční výroby" class="wind-bars">
-<div class="wind-bar-label"><span id="windBarName">Vítr – 1× SD6</span><strong id="windBarValue">1,46 MWh</strong></div>
-<div class="wind-track"><i class="wind-fill" id="windBar" style="width:0.476%"></i></div>
-<div class="wind-bar-label"><span>FVE carport</span><strong>306,96 MWh</strong></div>
-<div class="wind-track"><i id="pvBar" style="width:100%"></i></div>
-</div>
-<h2>Porovnání investičních nákladů</h2>
-<div aria-label="Porovnání investičních nákladů" class="wind-bars">
-<div class="wind-bar-label"><span id="windCostName">Vítr – 1× SD6</span><strong id="windCostValue">1,55 mil. Kč</strong></div>
-<div class="wind-track"><i class="wind-fill" id="windCostBar" style="width:9.235%"></i></div>
-<div class="wind-bar-label"><span>FVE carport</span><strong>16,78 mil. Kč</strong></div>
-<div class="wind-track"><i id="pvCostBar" style="width:100%"></i></div>
-</div>
-<div class="wind-table"><table>
-<thead><tr><th>Ukazatel</th><th id="windTableHead">1× SD6</th><th>FVE carport</th></tr></thead>
-<tbody>
-<tr><th scope="row">Výkon</th><td id="wtPower">6 kW</td><td>334,8 kWp</td></tr>
-<tr><th scope="row">Výroba – Weibull</th><td id="wtEnergy">1,46 MWh/rok</td><td>306,96 MWh/rok</td></tr>
-<tr><th scope="row">Výroba – histogram ERA5</th><td id="wtEra">1,51 MWh/rok</td><td>—</td></tr>
-<tr><th scope="row">Kapacitní faktor</th><td>2,78 %</td><td>10,47 % (DC)</td></tr>
-<tr><th scope="row">Investice – střed</th><td id="wtCost">1,55 mil. Kč</td><td>16,78 mil. Kč</td></tr>
-<tr><th scope="row">Investice / roční výroba*</th><td id="wtIntensity">1 061 tis. Kč/(MWh/rok)</td><td>54,68 tis. Kč/(MWh/rok)</td></tr>
-</tbody>
-</table></div>
-<details><summary>Metodika, zdroje a omezení porovnání</summary><p class="note">* Pouze poměr jednorázové investice k roční výrobě, nikoli LCOE ani cena elektřiny. Výnos a investice jsou škálovány lineárně podle počtu turbín; nezahrnují vzájemné ovlivnění, umístění, dodatečné připojení ani úspory z rozsahu. Počty nad jednu turbínu jsou pouze teoretické srovnání, nikoliv návrh rozmístění v areálu. 3D prohlížeč výše zobrazuje jednu referenční turbínu.</p><p class="note">Zdroj: týmový Excel, list Větrná elektrárna, H2:K2, AH3:AJ6, Q56:X88 (U88 = 1 510,33 kWh; X88 = 1 461,12 kWh); Rozpočet, ř. 31 a 37–39. Vstupní data ERA5 jsou ve výšce 10 m, ne ve výšce rotoru 20 m. Rozpočet není nabídkou dodavatele; režim DPH pro větrnou variantu není explicitně doložen.</p></details>
 
-</section>
-<script>
-        (() => {
-            const base = { power:6, weibull:1.46112353452838, era:1.51032814980392, low:1100000, mid:1550000, high:2000000 };
-            const pv = { energy:306.96, cost:16783928 };
-            const $w = id => document.getElementById(id);
-            const f = (v, digits=2) => v.toLocaleString('cs-CZ',{maximumFractionDigits:digits,minimumFractionDigits:digits});
-            const mil = v => f(v/1e6) + ' mil. Kč';
-            function update(n) {
-                n = Math.min(250, Math.max(1, Math.round(Number(n) || 1)));
-                $w('windCount').value = n; $w('windNumber').value = n;
-                const energy = n*base.weibull, cost = n*base.mid, power=n*base.power;
-                const set = (id,v) => $w(id).textContent=v;
-                set('windPower', f(power,0)+' kW'); set('windEnergy',f(energy)+' MWh');
-                set('windCost',mil(cost)); set('windShare',f(energy/pv.energy*100)+' %');
-                set('windLowHigh',f(n*base.low/1e6)+'–'+f(n*base.high/1e6)+' mil. Kč');
-                set('windRatio',f(cost/pv.cost)+'×');
-                set('windBarName','Vítr – '+n+'× SD6'); set('windBarValue',f(energy)+' MWh');
-                set('windTableHead',n+'× SD6'); set('wtPower',f(power,0)+' kW');
-                set('wtEnergy',f(energy)+' MWh/rok'); set('wtEra',f(n*base.era)+' MWh/rok'); set('wtCost',mil(cost));
-                set('wtIntensity',f(cost/energy/1000,1)+' tis. Kč/(MWh/rok)');
-                const max=Math.max(energy,pv.energy);
-                $w('windBar').style.width=100*energy/max+'%'; $w('pvBar').style.width=100*pv.energy/max+'%';
-                set('windCostName','Vítr – '+n+'× SD6');
-                set('windCostValue',mil(cost));
-                const maxCost=Math.max(cost,pv.cost);
-                $w('windCostBar').style.width=100*cost/maxCost+'%';
-                $w('pvCostBar').style.width=100*pv.cost/maxCost+'%';
-            }
-            $w('windCount').addEventListener('input',e=>update(e.target.value));
-            $w('windNumber').addEventListener('input',e=>{ if(e.target.value!=='' && +e.target.value>=1 && +e.target.value<=250) update(e.target.value); });
-            $w('windNumber').addEventListener('change',e=>update(e.target.value));
-            document.querySelectorAll('[data-wind-count]').forEach(b=>b.addEventListener('click',()=>update(b.dataset.windCount)));
-            $w('windEqual').addEventListener('click',()=>update(Math.ceil(pv.energy/base.weibull)));
-            update(1);
-        })();
+<body>
+    <main class="wrap">
+        <div class="metrics">
+            <div class="metric"><b>2,97 m/s</b><small>průměr větru v týmových datech v 10 m</small></div>
+            <div class="metric"><b>6 kW</b><small>SD6 ve výpočtu ze cvičení</small></div>
+            <div class="metric"><b>1,46 MWh/rok</b><small>Odhad podle Weibullova rozdělení pro jednu SD6</small></div>
+        </div>
+        <section class="panel wind-study" aria-label="Rozmístění turbín">
+            <div class="wind-count">
+                <label for="windCount">Počet větrných turbín SD6</label>
+                <input id="windCount" max="250" min="1" step="1" type="range" value="1" />
+                <input aria-label="Přesný počet turbín" id="windNumber" max="250" min="1" step="1" type="number"
+                    value="1" />
+            </div>
+            <div class="wind-actions">
+                <button data-wind-count="1" type="button">1 turbína</button>
+                <button data-wind-count="10" type="button">10 turbín</button>
+                <button data-wind-count="56" type="button">56 turbín – výkon jako FVE</button>
+                <button id="windEqual" type="button">211 turbín – výroba jako FVE</button>
+            </div>
+            <div class="metrics" aria-live="polite">
+                <div class="metric"><b>28 m</b><small>rozteč v řadě i mezi řadami (5D)</small></div>
+                <div class="metric"><b id="windArea">784 m²</b><small>orientační plocha rastru</small></div>
+                <div class="metric"><b id="windAreaRatio">0,17×</b><small>oproti 4 484 m² parkoviště</small></div>
+            </div>
+            <p class="note">Každá druhá řada je posunuta o 14 m. Zobrazené buňky představují orientační rastr 28 × 28 m, nikoli hranice pozemků nebo bezpečnostní odstupy.</p>
+        </section>
+        <div class="viewer"><canvas aria-label="Interaktivní 3D model turbíny a měřítkové srovnání" id="view"></canvas>
+            <div class="overlay" id="status">Načítání 3D geometrie…</div>
+            <div id="error" role="alert"></div>
+            <div id="fallback" style="display:none;padding:25px">WebGL 2 není dostupné. Technické srovnání je uvedeno
+                níže.</div>
+            <div class="controls"><button id="iso">Celý rastr</button><button id="compare">Srovnat s
+                    carportem</button><button id="top">Shora</button><button id="side">Boční pohled</button><button
+                    id="detail">Detail rotoru</button><button aria-label="Přiblížit" id="plus">+</button><button
+                    aria-label="Oddálit" id="minus">−</button><label><input checked="" id="animate" type="checkbox" />
+                    Rotor</label><label>Rychlost animace <input id="speed" max="2" min="0.1" step="0.1" type="range"
+                        value="1" /></label><label><input id="reference" type="checkbox" /> Carport</label></div>
+        </div>
+        <p class="note">Tažením otáčíš model, kolečkem nebo dvěma prsty přibližuješ. Pravým tlačítkem / Shift + tažení
+            posouváš pohled. Rychlost animace není fyzikální simulace větru. Geometrie je ilustrační: průměr rotoru 5,6 m, zvolená výška osy rotoru 10 m a nejvyšší bod obálky rotoru 12,8 m. Carport má v modelu výšku přibližně 3,65 m.</p>
+        <section aria-labelledby="wind-title" class="panel wind-study">
+            <h2 id="wind-title">Ministudie: energetické porovnání SD6 a FVE</h2>
+            <p>Počet turbín v modelu výše současně mění energetické srovnání. Výpočet používá týmový roční výsledek podle Weibulla. Ekonomické porovnání je v
+                kapitole 09 hlavní stránky.</p>
+            <div aria-live="polite" class="metrics">
+                <div class="metric"><b id="windPower">6 kW</b><small>celkový jmenovitý výkon</small></div>
+                <div class="metric"><b id="windEnergy">1,46 MWh</b><small>roční výroba (Weibull)</small></div>
+
+                <div class="metric"><b id="windShare">0,48 %</b><small>podíl na roční výrobě carportu</small></div>
+
+
+            </div>
+            <h2>Roční výroba elektřiny</h2>
+            <div aria-label="Porovnání roční výroby" class="wind-bars">
+                <div class="wind-bar-label"><span id="windBarName">Vítr – 1× SD6</span><strong id="windBarValue">1,46
+                        MWh</strong></div>
+                <div class="wind-track"><i class="wind-fill" id="windBar" style="width:0.476%"></i></div>
+                <div class="wind-bar-label"><span>FVE carport</span><strong>306,96 MWh</strong></div>
+                <div class="wind-track"><i id="pvBar" style="width:100%"></i></div>
+            </div>
+
+
+            <div class="wind-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ukazatel</th>
+                            <th id="windTableHead">1× SD6</th>
+                            <th>FVE carport</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Výkon</th>
+                            <td id="wtPower">6 kW</td>
+                            <td>334,8 kWp</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Výroba – Weibull</th>
+                            <td id="wtEnergy">1,46 MWh/rok</td>
+                            <td>306,96 MWh/rok</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Výroba – histogram ERA5</th>
+                            <td id="wtEra">1,51 MWh/rok</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Kapacitní faktor</th>
+                            <td>2,78 %</td>
+                            <td>10,47 % (DC)</td>
+                        </tr>
+
+
+                    </tbody>
+                </table>
+            </div>
+            <details>
+                <summary>Metodika, zdroje a omezení porovnání</summary>
+                <p class="note">Roční výroba se škáluje lineárně podle počtu turbín; nezahrnuje vzájemné ovlivnění ani
+                    umístění. Počty nad jednu turbínu jsou teoretické srovnání, nikoli návrh realizace. Plocha je N × 28 × 28 m; nezohledňuje okrajové odstupy, převládající směr větru ani vzájemné ovlivnění turbín. Při srovnání je carport umístěn vedle rastru pouze jako měřítková reference. Obecný model GLB je přepočítán na průměr rotoru 5,6 m; prodloužením stožáru je samostatně nastavena výška osy rotoru 10 m. Výška horního okraje obálky rotoru je 12,8 m. Jde o zvolenou geometrii pro měřítkové srovnání, nikoli ověřený výrobní výkres SD6. Výška meteorologických dat 10 m je nezávislý údaj.</p>
+                
+            </details>
+        </section>
+        <script>
+            (() => {
+                const base = { power: 6, weibull: 1.46112353452838, era: 1.51032814980392 };
+                const pv = { energy: 306.96 };
+                const $w = id => document.getElementById(id);
+                const f = (v, digits = 2) => v.toLocaleString('cs-CZ', { maximumFractionDigits: digits, minimumFractionDigits: digits });
+                function update(n) {
+                    n = Math.min(250, Math.max(1, Math.round(Number(n) || 1)));
+                    $w('windCount').value = n; $w('windNumber').value = n;
+                    const energy = n * base.weibull, power = n * base.power;
+                    const set = (id, v) => $w(id).textContent = v;
+                    set('windArea', f(n * 784, 0) + ' m²');
+                    set('windAreaRatio', f(n * 784 / 4484) + '×');
+                    if (typeof window.setWindCount === 'function') window.setWindCount(n);
+                    set('windPower', f(power, 0) + ' kW'); set('windEnergy', f(energy) + ' MWh'); set('windShare', f(energy / pv.energy * 100) + ' %');
+                    set('windBarName', 'Vítr – ' + n + '× SD6'); set('windBarValue', f(energy) + ' MWh');
+                    set('windTableHead', n + '× SD6'); set('wtPower', f(power, 0) + ' kW');
+                    set('wtEnergy', f(energy) + ' MWh/rok'); set('wtEra', f(n * base.era) + ' MWh/rok');
+                    const max = Math.max(energy, pv.energy);
+                    $w('windBar').style.width = 100 * energy / max + '%'; $w('pvBar').style.width = 100 * pv.energy / max + '%';
+                }
+                $w('windCount').addEventListener('input', e => update(e.target.value));
+                $w('windNumber').addEventListener('input', e => { if (e.target.value !== '' && +e.target.value >= 1 && +e.target.value <= 250) update(e.target.value); });
+                $w('windNumber').addEventListener('change', e => update(e.target.value));
+                document.querySelectorAll('[data-wind-count]').forEach(b => b.addEventListener('click', () => update(b.dataset.windCount)));
+                $w('windEqual').addEventListener('click', () => update(Math.ceil(pv.energy / base.weibull)));
+                update(1);
+            })();
         </script>
-</main>
-<script defer="" src="viewer.js"></script>
+    </main>
+    <script defer="" src="viewer.js?v=hub10"></script>
 </body>
+
 </html>

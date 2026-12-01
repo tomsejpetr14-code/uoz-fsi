@@ -1183,8 +1183,112 @@
             text-align: center;
             margin-top: 6px;
         }
-    </style>
 
+        .econ-panel {
+            margin: 24px 0
+        }
+
+        .econ-controls label output {
+            display: block;
+            font-weight: 700;
+            color: inherit;
+            margin: 2px 0
+        }
+
+        .econ-controls input[type=range] {
+            width: 100%;
+            padding: 0;
+            accent-color: #168569
+        }
+
+        .econ-controls .econ-check {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .econ-controls .econ-check input {
+            width: auto;
+            accent-color: #168569
+        }
+
+        .econ-panel .cards {
+            margin: 18px 0
+        }
+
+        .econ-panel .cards b {
+            font-size: clamp(16px, 2.1vw, 25px);
+            overflow-wrap: anywhere
+        }
+
+        .econ-bars .econ-bar-label {
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: .92em
+        }
+
+        .econ-bars .econ-track {
+            height: 13px;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #dce7eb;
+            margin: 4px 0 12px
+        }
+
+        .econ-bars .econ-track i {
+            height: 100%;
+            display: block;
+            background: #345c81;
+            border-radius: 6px
+        }
+
+        .econ-bars .econ-track i.green {
+            background: #168569
+        }
+
+        .econ-bars .econ-track i.gold {
+            background: #c69536
+        }
+
+        [data-theme=dark] .econ-bars .econ-track {
+            background: #29434f
+        }
+
+        [data-theme=dark] .econ-bars .econ-track i {
+            background: #91bce2
+        }
+
+        [data-theme=dark] .econ-bars .econ-track i.green {
+            background: #65cfad
+        }
+
+        [data-theme=dark] .econ-bars .econ-track i.gold {
+            background: #d9b45c
+        }
+
+        .econ-buttons {
+            margin: 16px 0
+        }
+
+        .econ-panel td,
+        #eSummary td {
+            font-variant-numeric: tabular-nums
+        }
+
+        .econ-panel .tablewrap {
+            margin: 14px 0
+        }
+
+        .econ-panel svg {
+            max-width: 100%
+        }
+
+        .econ-panel .btn {
+            margin-bottom: 5px
+        }
+    </style>
     <style>
         .technical-details {
             margin: 12px 0
@@ -1267,35 +1371,33 @@
                 </article>
                 <article><svg aria-hidden="true" class="metric-icon" fill="none" stroke="currentColor"
                         stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
-                        <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
-                        <path d="M4 5v5c0 4 16 4 16 0V5M4 10v5c0 4 16 4 16 0v-5M4 15v4c0 4 16 4 16 0v-4"></path>
+                        <path d="M3 16v-4l2-5h14l2 5v4M3 13h18M5 16v3M19 16v3M6 13h2M16 13h2"></path>
                     </svg>
-                    <div class="metric-text"><b>16,78 mil. Kč</b><span>střední CAPEX · vč. DPH, model</span></div>
+                    <div class="metric-text"><b>106</b><span>parkovacích stání</span></div>
                 </article>
                 <article><svg aria-hidden="true" class="metric-icon" fill="none" stroke="currentColor"
                         stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
-                        <path d="M20 3C9 3 4 8 4 15a5 5 0 0 0 5 5C16 20 21 13 20 3ZM3 22 15 10"></path>
+                        <rect height="14" rx="1" width="18" x="3" y="4"></rect>
+                        <path d="M3 11h18M9 4v14M15 4v14M9 18l-2 3M15 18l2 3"></path>
                     </svg>
-                    <div class="metric-text"><b>1,15 mil. Kč/rok</b><span>čistá úspora roku 1 · 85 % využití</span>
+                    <div class="metric-text"><b>720</b><span>cílový počet FV panelů</span>
                     </div>
                 </article>
                 <article><svg aria-hidden="true" class="metric-icon" fill="none" stroke="currentColor"
                         stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
                         <circle cx="12" cy="12" r="9"></circle>
-                        <path d="M12 6v6l4 2"></path>
+                        <path d="M8 16l8-8M8 8h.01M16 16h.01"></path>
                     </svg>
-                    <div class="metric-text"><b>14,6 let</b><span>prostá návratnost · bez dotace</span></div>
+                    <div class="metric-text"><b>18,4 %</b><span>poměr roční výroby ke spotřebě</span></div>
                 </article>
             </div>
-            <p class="hero-note">Pracovní model: NPV −1,61 mil. Kč při 5 % za 25 let. Výnos a dispozice dosud
-                nepotvrzeny.</p>
+            <p class="hero-note">Předběžná studie: výroba a dispozice vyžadují ověření. Ekonomické výsledky jsou v
+                kapitole 09.</p>
             <p class="hero-meta">FSI VUT · Obnovitelné zdroje energie · 2026</p>
         </div>
     </header>
     <main class="wrap">
-
         <section id="uvod">
-
             <div class="eyebrow">01 / Kontext</div>
             <h2>Energie z plochy, která už slouží</h2>
             <div class="split">
@@ -1308,7 +1410,7 @@
                         Jako hlavní variantu jsme zvolili fotovoltaický carport, který kromě výroby elektřiny poskytne i
                         zastínění zaparkovaných vozidel.</p>
                     <div class="note"><b>Řešitelský tým:</b> Ladislav Odehnal, Miroslav Pavlíček, Jan Štěpánek, Petr
-                        Tomšej a Vlastimil Vítovský. Vyučující: Ing. Bc. Lukáš Preisler.
+                        Tomšej a Vlastimil Vítovský. Vyučující: Lukáš Preisler.
                     </div>
                 </div>
                 <figure><img alt="Letecký snímek parkoviště z týmového Excelu" src="assets/image7.png" />
@@ -1316,11 +1418,7 @@
                     </figcaption>
                 </figure>
             </div>
-
             <details class="technical-details">
-                <summary>Zaměření lokality</summary>
-                <p>Plocha 4 484 m² a 106 míst jsou převzaté z týmových podkladů. Počet a rozměry stání, hranice,
-                    příjezdy a orientaci je nutné ověřit zaměřením.</p>
             </details>
             <div class="cards three">
                 <article><b>4 484 m²</b><span>celková plocha parkoviště</span></article>
@@ -1520,7 +1618,6 @@
                 <div class="note">
                     <b>Metodika a omezení energetické bilance</b>
                     <p>
-                        Hodnoty vycházejí z týmových výpočtů.
                         Odhadovaná roční spotřeba 1 669 MWh je
                         rovnoměrně rozdělena mezi jednotlivé měsíce.
                         Měsíční výroba fotovoltaické elektrárny
@@ -1530,17 +1627,16 @@
                     <p>
                         Vzhledem k absenci skutečných hodinových
                         nebo čtvrthodinových profilů spotřeby
-                        a výroby nelze spolehlivě stanovit míru
+                        a výroby nelze spolehlivě stanovit Míru
                         vlastní spotřeby ani velikost přetoků
                         do distribuční sítě.
                     </p>
                 </div>
             </details>
-
             <details class="technical-details">
                 <summary>Podklady pro energetickou bilanci</summary>
                 <p>Pro přesnější bilanci je zapotřebí celoroční odběr (ideálně 15minutový), údaje o teple, měřicích
-                    hranicích a tarifu. Odhady 1 668,48 a 1 705,56 MWh vycházejí z odlišných podkladů a nelze je sčítat.
+                    hranicích a tarifu.
                 </p>
             </details>
         </section>
@@ -1554,7 +1650,6 @@
                             <th scope="col">Technologie</th>
                             <th scope="col">Rozsah</th>
                             <th scope="col">Roční energie</th>
-                            <th scope="col">Investice (odhad)</th>
                             <th scope="col">Verdikt</th>
                         </tr>
                     </thead>
@@ -1563,29 +1658,25 @@
                             <th scope="row">FVE carport</th>
                             <td>334,8 kWp DC</td>
                             <td>307 MWh elektřiny</td>
-                            <td>13,5–20,1 mil. Kč</td>
                             <td>Priorita</td>
                         </tr>
                         <tr>
                             <th scope="row">Fototermika</th>
                             <td>600 × 2,32 m²; 1,11 MWth (štítkový odhad)</td>
                             <td>805 MWh tepla</td>
-                            <td>31,7 mil. Kč</td>
-                            <td>Příliš drahá</td>
+                            <td>Alternativa při doložené potřebě tepla</td>
                         </tr>
                         <tr>
-                            <th scope="row">Větrná elektrárna SD6</th>
+                            <th scope="row">Vítr SD6</th>
                             <td>1 × 6 kW</td>
                             <td>1,46 MWh elektřiny/rok (Weibull)</td>
-                            <td>1,1–2,0 mil. Kč za jednu instalaci</td>
                             <td>Nedoporučeno jako náhrada FVE v dané lokalitě</td>
                         </tr>
                         <tr>
                             <th scope="row">TČ vzduch–voda</th>
-                            <td>51 kW (jmenovitě)</td>
-                            <td>96–128 MWh tepla při 30 MWh el. (starší model 1 TČ)</td>
-                            <td>0,87–1,47 mil. Kč</td>
-                            <td>Podmíněně po auditu</td>
+                            <td>2 × 51 kW (102 kW)</td>
+                            <td>180–220 MWh tepla/rok</td>
+                            <td>Doplňkový zdroj tepla</td>
                         </tr>
                     </tbody>
                 </table>
@@ -1593,26 +1684,19 @@
             <div class="grid2">
                 <article>
                     <h3>Fotovoltaika</h3>
-                    <p>Polovodič přeměňuje sluneční záření na DC elektřinu, střídač na AC. Pro školu s denní spotřebou
-                        je vhodná, využívá parkoviště a umožňuje řízené nabíjení. Výroba je sezónní; drahá konstrukce a
-                        připojení jsou hlavní omezení.</p>
+                    <p>Fotovoltaické panely přeměňují sluneční záření na elektřinu. Střídače ji převádějí na střídavý
+                        proud pro využití v areálu. Výhodou je využití stávajícího parkoviště a možnost řízeného
+                        nabíjení. Výroba je sezónní a závisí na počasí.</p>
                 </article>
                 <article>
                     <h3>Fototermika</h3>
-                    <p>Fototermický kolektor ohřívá teplonosnou kapalinu. Podle výpočtu při konstantní účinnosti η =
-                        0,634 a 300 kolektorech na každou orientaci činí
-                        teoretický zisk 804,96 MWh tepla ročně – nejde však o garantované využitelné teplo. Návrh počítá
-                        s 600 kolektory Viessmann Vitosol 200-FM o celkové ploše 1 392 m². Při ceně 26 tis. Kč/ks vyjdou
-                        pouze samotné kolektory na 15,6 mil. Kč, takže spodní odhad 14,4 mil. Kč je s touto cenou
-                        neslučitelný. Celkovou investici navíc ještě výrazně zvýší cena nosné konstrukce, stejně jako
-                        nutná hydraulika a akumulační zásobník. Dalším omezením jsou letní přebytky tepla a riziko
-                        stagnace.
-                    </p>
+                    <p>Solární termické kolektory ohřívají kapalinu a dodávají teplo do topného systému. Týmový návrh
+                        počítá s 600 kolektory Viessmann Vitosol 200-FM o celkové ploše 1 392 m². Teoretický roční
+                        tepelný zisk činí 804,96 MWh. Využití závisí na odběru tepla, zejména v létě, a na návrhu
+                        akumulace a hydrauliky.</p>
                     <details class="technical-details">
                         <summary>Předpoklady fototermického výpočtu</summary>
-                        <p>Při ceně 26 000 Kč za kolektor činí cena 600 kolektorů 15,6 mil. Kč. Celková investice musí
-                            zahrnout i zásobník, potrubí, výměník a servis. Výnos závisí na ověření ozáření a skutečném
-                            odběru tepla.</p>
+                        <p>Výpočet uvažuje konstantní účinnost 63,4 % a 300 kolektorů na každou orientaci.</p>
                     </details>
                 </article>
                 <article style="grid-column:1/-1; min-width:0;">
@@ -1623,46 +1707,14 @@
                     <p>Roční výroba jedné turbíny byla odhadnuta dvěma metodami: histogram rychlostí ERA5 a výkonová
                         křivka SD6 dávají 1,51 MWh/rok; Weibullovo rozdělení (k = 2,12; A = 3,36 m/s) a tatáž výkonová
                         křivka dávají 1,46 MWh/rok. Pro porovnání používáme Weibullův výsledek.</p>
-                    <p>Střední rozpočtová cena jedné instalace činí 1,55 mil. Kč (rozpětí 1,1–2,0 mil. Kč). Následující
-                        kalkulačka umožňuje teoretické srovnání více turbín s carportem. Vstupní větrná data nejsou
-                        místním měřením ve výšce rotoru a skutečná výroba může být odlišná.</p>
-                    <iframe id="windFrame" src="vitr/index.html" height="1250" width="100%" loading="lazy"
+                    <p>Následující interaktivní model porovnává instalovaný výkon a roční výrobu při různém počtu
+                        turbín. Vstupní data nejsou místním měřením ve výšce rotoru; skutečná výroba může být odlišná.
+                    </p>
+                    <iframe height="1000" id="windFrame" loading="lazy" src="vitr/index.html"
                         style="display:block;width:100%;border:0;border-radius:12px;"
-                        title="Interaktivní model a ekonomické srovnání větrných turbín">
-                    </iframe>
-
-                    <script>
-                        document.getElementById('windFrame').addEventListener('load', function () {
-                            try {
-                                const frame = this;
-                                const content = frame.contentDocument.querySelector('main');
-
-                                if (!content) return;
-
-                                if (frame.windResizeObserver) {
-                                    frame.windResizeObserver.disconnect();
-                                }
-
-                                function fit() {
-                                    const h = Math.ceil(content.getBoundingClientRect().height) + 4;
-
-                                    if (Math.abs(frame.clientHeight - h) > 2) {
-                                        frame.style.height = h + 'px';
-                                    }
-                                }
-
-                                fit();
-
-                                frame.windResizeObserver = new ResizeObserver(fit);
-                                frame.windResizeObserver.observe(content);
-                            } catch (e) {
-                                console.warn(e);
-                            }
-                        });
-                    </script>
-                    <p class="muted">Zdroj: týmový Excel, list Vítr (U88, X88) a Rozpočet (ř. 31, 39).
-                        Rozmístění většího počtu turbín není předmětem návrhu. <a href="vitr/index.html" rel="noopener"
-                            target="_blank">Otevřít samostatně</a>.</p>
+                        title="Interaktivní energetické srovnání větrných turbín" width="100%"></iframe>
+                    <p class="muted">Zdroj: týmový Excel, list Vítr (U88, X88).<a href="vitr/index.html" rel="noopener" target="_blank">Otevřít
+                            samostatně</a>.</p>
                 </article>
                 <article>
                     <h3>Tepelné čerpadlo</h3>
@@ -1674,26 +1726,19 @@
                         T12, ale jako doplňkový zdroj tepla – sloužila by například k předehřevu vody v topení nebo
                         vzduchu ve vzduchotechnice, zatímco stávající napojení na teplárnu by zůstalo jako záloha.
                         Ideálně by navíc využívala elektřinu přímo z navrhovaného fotovoltaického carportu.</p>
-                    Podle
-                    předběžného návrhu by dvojice čerpadel dokázala dodat 180–220 MWh tepla ročně při spotřebě 50–80
-                    MWh elektřiny. Orientační investice vychází na 4,2–7,1 mil. Kč včetně DPH a roční úspora za
-                    teplo z horkovodu by se pohybovala kolem 0,2–0,5 mil. Kč. Jde však pouze o předběžný koncept –
-                    pro závazné rozhodnutí o investici by bylo nutné přesně ověřit tepelné ztráty budovy, technické
-                    podmínky zapojení a udělat podrobný projektový návrh.
+                    <p>Předběžný návrh dvojice jednotek uvažuje roční dodávku 180–220 MWh tepla při spotřebě 50–80 MWh
+                        elektřiny. Před realizací je nutné ověřit tepelnou potřebu budovy a technické podmínky zapojení.
+                    </p>
                     <details class="technical-details">
                         <summary>Podmínky využití tepelného čerpadla</summary>
-                        <p>Týmový podklad uvádí 1 298 kW a cenu tepla 974 Kč/GJ (3 506,4 Kč/MWh).</p>
+                        <p>Týmový podklad uvádí 1 298 kW; příslušnost k T12 a skutečnou tepelnou potřebu je nutné
+                            ověřit. Dále posoudit bivalenci, teplotní spád, hluk, odmrazování a zimní nesoulad s FVE.
+                        </p>
                     </details>
-                    <details class="technical-details">
-                        <summary>Dimenzování a energetická bilance TČ</summary>
-                        <p>Starší rozpočet obsahuje jednu jednotku, novější návrh dvě jednotky po 51 kW. Odhad 180–220
-                            MWh tepla vychází z přibližně 100 kW a 1 800–2 200 hodin plného výkonu. Při SCOP 3,21–4,26
-                            odpovídá přibližně 42–69 MWh elektřiny; hodnoty je nutné ověřit.</p>
-                    </details>
+                    
                 </article>
             </div>
-            <div class="note">MWh tepla a MWh elektřiny nejsou ekonomicky zaměnitelné; součet alternativ není bilancí
-                projektu. Priorita: FVE bez baterie, příprava nabíjení, TČ jen po tepelném auditu.</div>
+            <div class="note">MWh tepla a MWh elektřiny nejsou ekonomicky zaměnitelné; Priorita: FVE bez baterie, příprava nabíjení, TČ jen po tepelném auditu.</div>
         </section>
         <section id="navrh">
             <div class="eyebrow">04 / Technické řešení</div>
@@ -1702,11 +1747,11 @@
                 <div class="carport-gallery">
                     <figure>
                         <img alt="Koncepční vizualizace zastřešení parkoviště" src="assets/image8.png" />
-                        <figcaption>Koncepční vizualizace z příjezdové uličky, nikoli skutečný stav.</figcaption>
+                        <figcaption>Koncepční vizualizace z příjezdové uličky.</figcaption>
                     </figure>
                     <figure>
                         <img alt="Letecká vizualizace solárního carportu" src="assets/image9.png" />
-                        <figcaption>Koncepční letecká vizualizace, nikoli skutečný stav.</figcaption>
+                        <figcaption>Koncepční letecká vizualizace.</figcaption>
                     </figure>
                 </div>
                 <div>
@@ -1729,14 +1774,9 @@
                             zapojení stringů a potvrzení elektrické kompatibility je třeba v navazujícím stupni projektu
                             doložit podle parametrů Voc při Tmin, Isc, rozsahu MPPT a maximálního vstupního proudu.</p>
                         <p>Orientační rozměr každé střechy je 69 × 5,5 m, celková plocha střech 1 518 m². Plocha 720
-                            panelů je přibližně 1 439 m².</p>
+                            panelů je 1 439 m².</p>
                     </details>
-
-                    <details class="technical-details">
-                        <summary>Elektrické dimenzování</summary>
-                        <p>Kompatibilitu modulů a střídačů je nutné ověřit podle technických listů, napětí při minimální
-                            teplotě, proudů, rozsahu MPPT, návrhu stringů, ochran, uzemnění a kabeláže.</p>
-                    </details>
+                    
                 </div>
             </div>
             <div class="model-3d" style="margin: 24px 0;">
@@ -1782,7 +1822,7 @@
                     <g fill="#17354b" font-size="13" text-anchor="middle"><text x="85" y="65">720 modulů</text><text
                             x="85" y="84">334,8 kWp DC</text><text x="272" y="65">4 střídače</text><text x="272"
                             y="84">320 kW AC</text><text x="460" y="65">AC rozvaděč</text><text x="460" y="84">ochrany ·
-                            EMS</text><text x="667" y="65">spotřeba Fekt</text><text x="667" y="84">vlastní
+                            EMS</text><text x="667" y="65">Spotřeba FEKT</text><text x="667" y="84">vlastní
                             využití</text><text x="460" y="175">Měření + PDS</text><text x="460" y="194">přetok /
                             odběr
                             ↔</text><text x="667" y="175">Volitelně EV</text><text x="667" y="194">a
@@ -1793,7 +1833,6 @@
                     interní
                     AC sběrnici.</p>
             </div>
-
             <h3>Předpokládaná výroba elektřiny</h3>
             <p>Solární panely na parkovišti budou přeměňovat sluneční záření na elektřinu. Očekávaná výroba závisí
                 zejména na množství dostupného slunečního záření, orientaci panelů, jejich účinnosti a provozních
@@ -2034,14 +2073,12 @@
                 <article>
                     <h3>Nabíjení elektromobilů</h3>
                     <p>Čtyři dvojité stanice nabídnou osm AC nabíjecích bodů po 22 kW. Celkový štítkový výkon je 176 kW;
-                        dostupný výkon má být dynamicky řízen podle možností elektrické soustavy. Týmový odhad investice
-                        činí 625 tis. Kč, výnosy z nabíjení nejsou v ekonomice započteny.</p>
+                        dostupný výkon má být dynamicky řízen podle možností elektrické soustavy.</p>
                 </article>
                 <article>
                     <h3>Volitelná akumulace</h3>
-                    <p>Bateriové úložiště o kapacitě 100 kWh může přesouvat část výroby do doby vyšší spotřeby. Týmový
-                        odhad ceny je 2,66 mil. Kč včetně DPH. Protože dosud neznáme skutečné přebytky ani tarifní
-                        podmínky, není baterie součástí základní ekonomické varianty.</p>
+                    <p>Volitelné bateriové úložiště o kapacitě 100 kWh může přesouvat část výroby do doby vyšší
+                        spotřeby. Potřebu akumulace je nutné ověřit z časových profilů spotřeby a výroby.</p>
                 </article>
             </div>
             <p class="muted">Jde o předběžnou technickou koncepci, nikoliv realizační dokumentaci nebo statické
@@ -2061,7 +2098,7 @@
                 <h4>Konstrukce</h4>
                 <p>Je nutné ověřit geometrii, průjezdnou výšku, zakládání, vodotěsnost, odvodnění a zastínění okolními
                     budovami, stromy i sousedními střechami. Zatížení sněhem a větrem včetně sání a návějí se stanoví
-                    podle Eurokódů s národní přílohou.</p>
+                    podle Eurokódů s národní přílohou. Týmový údaj 38 tun sněhu není návrhový stav.</p>
                 <h4>Elektrické připojení a provoz</h4>
                 <p>Ověřit místo připojení v interní síti FEKT, rezervovaný výkon, ochrany, měření, řízení činného a
                     jalového výkonu a požadavky provozovatele distribuční soustavy. Při nepovolených přetocích je nutné
@@ -2069,13 +2106,16 @@
                 <h4>Servis a životnost</h4>
                 <p>Počítá se s monitoringem, pravidelnými revizemi, termografií, čištěním podle znečištění, kontrolou
                     odvodnění a ochran a prohlídkami konstrukce po extrémním počasí. Ekonomický model předpokládá dobu
-                    hodnocení 25 let, degradaci panelů 0,4 % ročně a výměnu střídačů ve 13. roce.</p>
+                    hodnocení 25 let, degradaci panelů 0,4 % ročně a výměnu střídačů ve 13. roce. Záruky je nutné ověřit
+                    u výrobců.</p>
             </details>
         </section>
         <section id="normy">
             <div class="eyebrow">05 / Realizace</div>
             <h2>Legislativa a technické normy</h2>
-            <p>Stav rešerše 29. 11. 2026. Výrobna 334,8 kWp DC / 320 kW AC překračuje 100 kW. Nutná další povolení.</p>
+            <p>Stav rešerše 29. 11. 2026. Výrobna 334,8 kWp DC / 320 kW AC překračuje 100 kW. Nejde o drobnou střešní
+                instalaci bez dalšího povolení. Před realizací ověřit konkrétní znění předpisů, platné edice norem a
+                národní přílohy u autorizovaného projektanta.</p>
             <div class="tablewrap">
                 <table>
                     <thead>
@@ -2158,7 +2198,11 @@
                     </tbody>
                 </table>
             </div>
-
+            <p>Pro normy bez přímého odkazu viz <a href="https://seznamcsn.agentura-cas.cz/" rel="noopener noreferrer"
+                    target="_blank">katalog ČAS</a>; jejich konkrétní edice nebyly samostatně ověřeny. Texty
+                placených norem nejsou součástí studie. Pro EG.D: <a href="https://pripojitelnost.egd.cz/"
+                    rel="noopener noreferrer" target="_blank">mapa připojitelnosti</a>, orientační, nikoli rezervace
+                výkonu. Ověřit, zda je skutečným PDS EG.D nebo lokální distribuční soustava VUT.</p>
             <details class="technical-details">
                 <summary>Platnost předpisů a povolování</summary>
                 <p>Přehled je rešerše, nikoli potvrzení povolení. Před realizací je třeba ověřit aktuální vydání norem,
@@ -2184,7 +2228,7 @@
                             <td>Otevřeno do 31. 12. 2026 (oficiální detail a říjnové oznámení); energetické společenství
                             </td>
                             <td>Podle týmového listu: max. 45 % HGE pro OZE, 30 % neprodukční opatření, min. sdílení 80
-                                % ročně a 60 % denně; potvrdit v aktuálním textu. Alokace 100 mil. Kč.</td>
+                                % ročně a 60 % denně; potvrdit v aktuálním textu. Alokace 100 000 000 Kč.</td>
                             <td>Podmíněná: VUT členem, žadatelem registrované společenství, ne automatická dotace pro
                                 samotný carport. <a
                                     href="https://sfzp.gov.cz/dotace-a-pujcky/modernizacni-fond/vyzvy/detail-vyzvy/?id=49"
@@ -2193,7 +2237,8 @@
                         <tr>
                             <th scope="row">OPŽP 103 – MŽP/SFŽP</th>
                             <td>Ukončeno 25. 9. 2026; vysoké školy mezi oprávněnými žadateli</td>
-                            <td>Výstavba a rekonstrukce OZE pro veřejné budovy, alokace 200 mil. Kč, jednotková podpora
+                            <td>Výstavba a rekonstrukce OZE pro veřejné budovy, alokace 200 000 000 Kč, jednotková
+                                podpora
                                 dle dokumentů výzvy; sazbu pro carport nelze potvrdit.</td>
                             <td>Sledovat nástupnickou výzvu. <a href="https://opzp.cz/dotace/103-vyzva/"
                                     rel="noopener noreferrer" target="_blank">Detail</a></td>
@@ -2272,14 +2317,9 @@
                     </tbody>
                 </table>
             </div>
-            <div class="note">
-                V rámci průzkumu trhu byla odeslána nezávazná
-                poptávka na realizaci fotovoltaického zastřešení
-                parkoviště FEKT VUT. Jejím účelem bylo získání
-                orientační cenové nabídky a ověření investičních
-                nákladů navrhovaného řešení.</div>
-
-
+            <div class="note">V rámci průzkumu trhu byla odeslána nezávazná poptávka na realizaci fotovoltaického
+                zastřešení parkoviště FEKT VUT. Jejím účelem je získání orientační cenové nabídky a ověření investičních
+                předpokladů.</div>
         </section>
         <section id="dotaznik">
             <div class="eyebrow">08 / Průzkum</div>
@@ -2423,289 +2463,435 @@
         <section id="ekonomika">
             <div class="eyebrow">09 / Peněžní toky</div>
             <h2>Ekonomická analýza</h2>
-            <p>Orientační investiční model vychází z listu Rozpočet a Input. Ceny nejsou nabídkou. Původní zápis
-                některých položek (483.036, 700, 450) je nejednoznačný; rekonstruujeme jej ze součtů jako 483 036, 700
-                000 a 450 000 Kč. Rozpočet konstrukce a základů 8,905 mil. Kč zahrnuje mechanickou montáž, elektropráce
-                odděleně.</p>
-            <div class="note">DPH: týmové cenové zdroje jsou smíšené. Pro konzistentní pracovní model všechny
-                rekonstruované součty interpretujeme jako hrubé ceny vč. 21 % DPH; bez DPH = děleno 1,21. Nejde o
-                potvrzení skutečného daňového režimu VUT ani cen. Ekonomika níže počítá s hrubými peněžními náklady i
-                cenami energie; VUT musí ověřit odpočet DPH a fakturační tarif.</div>
-            <details class="technical-details">
-                <summary>Jednotky rozpočtu a DPH</summary>
-                <p>Některé jednotky v rozpočtu jsou nejednoznačné; při rekonstrukci součtů byly hodnoty interpretovány v
-                    tisících Kč. Je nutné ověřit režim DPH a vyloučit dvojí započtení montáže.</p>
-            </details>
-            <div class="tablewrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Položka [mil. Kč vč. DPH]</th>
-                            <th scope="col">Nízký</th>
-                            <th scope="col">Střed</th>
-                            <th scope="col">Vysoký</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Konstrukce a základy</th>
-                            <td>7,124</td>
-                            <td>8,905</td>
-                            <td>10,686</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Panely 720 ks</th>
-                            <td>1,686</td>
-                            <td>1,720</td>
-                            <td>1,821</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Střídače 4 ks</th>
-                            <td>0,483</td>
-                            <td>0,483</td>
-                            <td>0,500</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Kabeláž, rozvaděče, ochrany, EMS</th>
-                            <td>1,200</td>
-                            <td>1,600</td>
-                            <td>2,000</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Elektromontáž, revize a uvedení</th>
-                            <td>1,000</td>
-                            <td>1,400</td>
-                            <td>1,800</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Projekt, průzkumy a PBŘ</th>
-                            <td>0,500</td>
-                            <td>0,700</td>
-                            <td>0,900</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Připojení a úpravy sítě</th>
-                            <td>0,300</td>
-                            <td>0,450</td>
-                            <td>0,600</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Rezerva 10 %</th>
-                            <td>1,229</td>
-                            <td>1,526</td>
-                            <td>1,831</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">CAPEX celkem</th>
-                            <td>13,522</td>
-                            <td>16,784</td>
-                            <td>20,138</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Ekvivalent bez DPH (21 %)</th>
-                            <td>11,175</td>
-                            <td>13,871</td>
-                            <td>16,643</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p>Střední CAPEX = 50 131 Kč/kWp vč. DPH. Týmová srovnávací studie Komory OZE (2023) cca 40 947 Kč/kWp;
-                starší a jiné provedení, pouze kontrolní bod. Ceníkové odkazy v podkladech nejsou aktuální závazné ceny.
-                Starší součet FVE + baterie + EV + jedno TČ činí 21,24 mil. Kč. Novější návrh dvou TČ má samostatný
-                investiční odhad; tento součet pro něj neplatí. Volitelné technologie nejsou v základní ekonomice FVE.
-            </p>
-            <details class="technical-details">
-                <summary>Orientační náklady volitelných technologií</summary>
-                <p>Při dvou TČ za 4,2–7,1 mil. Kč, FVE za 16,784 mil. Kč, baterii za 2,663 mil. Kč a nabíjení za 0,625
-                    mil. Kč vychází orientační celek 24,27–27,17 mil. Kč. Nejsou zohledněny možné změny společných
-                    položek.</p>
-            </details>
-
-            <details class="technical-details">
-                <summary>Metodika ekonomického modelu</summary>
-                <p>Horizont 25 let; diskontní sazba 5 % jako reálný požadovaný výnos (předpoklad), ceny v konstantních
-                    korunách, bez inflace, daně z příjmu, financování a zůstatkové hodnoty. Degradace 0,4 % ročně
-                    (týmový
-                    technický předpoklad), výměna střídačů za 0,6 mil. Kč v roce 13, OPEX 1–1,5 % CAPEX ročně (servis,
-                    monitoring, revize, pojištění). Základní 5 Kč/kWh uspořené variabilní ceny a 1 Kč/kWh výkup dle
-                    Input,
-                    nikoli ověřený tarif; fixní platby se automaticky nešetří.</p>
-                <p class="formula">E<sub>t</sub> = E₁ × (1 − 0,004)<sup>t−1</sup>; CF<sub>t</sub> = E<sub>t</sub>[s·p +
-                    (1−s)·p<sub>výkup</sub>] − OPEX − výměna; NPV = −I + Σ CF<sub>t</sub>/(1+r)<sup>t</sup>. IRR: NPV=0.
-                    Prostá orientační návratnost I/CF₁; kumulativní a diskontovaná návratnost z průsečíku s nulou.</p>
-                <p>Základ: vlastní energie 260 919 kWh × 5 Kč = 1 304 596 Kč; přetok 46 045 kWh × 1 Kč = 46 045 Kč.
-                    Hrubý
-                    přínos ~1,351 mil. Kč, OPEX ~201 407 Kč, čistý přínos roku 1 1 149 233 Kč.</p>
+            <p>Veškeré projektové investice a ekonomické výsledky porovnáváme v této kapitole. Částky uvádíme v Kč
+                včetně DPH jako pracovní cenové odhady. Nejde o potvrzené nabídky; daňový režim zdrojových cen, tarify a
+                skutečnou využitelnost energie je nutné ověřit.</p>
+            <p>Výchozí scénáře: 85 % vlastního využití elektřiny, 5 Kč/kWh za nákup, 1 Kč/kWh za výkup, provozní náklady
+                1,2 % investice ročně. Pro teplo vycházíme z 974 Kč/GJ. Dotace je hypotetická a počítá se jako podíl
+                celé investice, nikoli potvrzených způsobilých výdajů.</p>
+            <div class="calculator econ-panel" id="econ-fve">
+                <h3>1 / Fotovoltaický carport</h3>
+                <p>Výchozí je kompletní varianta s baterií a nabíjením. Vypnutím doplňků lze porovnat původní základní
+                    variantu. Výnosy z nabíjení ani dodatečný přínos baterie nejsou započteny.</p>
+                <div class="controls econ-controls"><label class="econ-check"><input checked="" id="eBat"
+                            type="checkbox" /> Baterie 100 kWh</label><label class="econ-check"><input checked=""
+                            id="eEv" type="checkbox" /> 4 dvojité nabíjecí stanice</label><label for="eOwn">Vlastní
+                        využití výroby <output for="eOwn" id="eOwnOut">85 %</output><input data-unit="%" id="eOwn"
+                            max="100" min="0" step="1" type="range" value="85" /></label><label for="ePrice">Cena
+                        nakupované elektřiny <output for="ePrice" id="ePriceOut">5 Kč/kWh</output><input
+                            data-unit="Kč/kWh" id="ePrice" max="10" min="0" step="0.1" type="range"
+                            value="5" /></label><label for="eExport">Výkup přebytků <output for="eExport"
+                            id="eExportOut">1 Kč/kWh</output><input data-unit="Kč/kWh" id="eExport" max="5" min="0"
+                            step="0.1" type="range" value="1" /></label><label for="eOpex">Roční provozní náklady
+                        <output for="eOpex" id="eOpexOut">1.2 % CAPEX</output><input data-unit="% CAPEX" id="eOpex"
+                            max="3" min="0" step="0.1" type="range" value="1.2" /></label><label
+                        for="eGrant">Hypotetická dotace <output for="eGrant" id="eGrantOut">30 %</output><input
+                            data-unit="%" id="eGrant" max="50" min="0" step="5" type="range" value="30" /></label></div>
+                <div class="cards three">
+                    <article><b id="fCap">—</b><span>Celková investice</span></article>
+                    <article><b id="fNet">—</b><span>Čistý přínos roku 1</span></article>
+                    <article><b id="fPay">—</b><span>Prostá návratnost bez dotace</span></article>
+                    <article><b id="fGrantCap">—</b><span>Investice po hypotetické dotaci</span></article>
+                    <article><b id="fGrantPay">—</b><span>Prostá návratnost s dotací</span></article>
+                    <article><b id="fGross">—</b><span>Hrubý přínos roku 1</span></article>
+                </div>
+                <div class="chart">
+                    <h3>Struktura investičních nákladů</h3>
+                    <div class="econ-bars" id="fBreak"></div>
+                </div>
+                <div class="tablewrap">
+                    <table>
+                        <tbody id="fAnnual"></tbody>
+                    </table>
+                </div>
+                <div class="chart">
+                    <h3>Orientační vývoj návratnosti</h3><svg aria-label="Kumulativní peněžní tok bez dotace a s dotací"
+                        id="fTrend" role="img" viewbox="0 0 760 270"></svg>
+                    <p class="muted">Konstantní přínos prvního roku, bez degradace, diskontu a výměn. Podrobný model je
+                        níže.</p>
+                </div>
                 <details class="technical-details">
-                    <summary>Omezení ekonomického scénáře</summary>
-                    <p>Variabilní tarif, výkup, DPH, OPEX, životnost střídačů a diskont jsou předpoklady k ověření.
-                        Základní varianta při záporné NPV nedosahuje požadovaného výnosu 5 %.</p>
+                    <summary>Položkový rozpočet kompletní varianty</summary>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Položka</th>
+                                    <th scope="col">Množství / specifikace</th>
+                                    <th scope="col">Cena vč. DPH</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Železobetonové piloty</th>
+                                    <td>40 ks – předběžně</td>
+                                    <td>280 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Vrtné a zemní práce</th>
+                                    <td>Realizace</td>
+                                    <td>650 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Armatury a výztuž</th>
+                                    <td>Základy</td>
+                                    <td>210 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Kotevní tyče</th>
+                                    <td>40 ks – předběžně</td>
+                                    <td>240 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Ocelová konstrukce</th>
+                                    <td>65 t S355 – předběžně</td>
+                                    <td>6 175 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Montáž konstrukce a mechanizace</th>
+                                    <td>Realizace</td>
+                                    <td>1 350 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Panely Trina Solar</th>
+                                    <td>720 × 465 Wp</td>
+                                    <td>1 720 080 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Střídače GoodWe</th>
+                                    <td>4 × 80 kW</td>
+                                    <td>483 036 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Kabeláž, rozvaděče, ochrany a EMS</th>
+                                    <td>Soustava</td>
+                                    <td>1 600 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Elektromontáž, revize, zprovoznění</th>
+                                    <td>Realizace</td>
+                                    <td>1 400 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Dokumentace a průzkumy</th>
+                                    <td>Včetně povolování</td>
+                                    <td>700 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Připojení k síti</th>
+                                    <td>Úpravy infrastruktury</td>
+                                    <td>450 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Bateriové úložiště</th>
+                                    <td>100 kWh</td>
+                                    <td>2 662 500 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Nabíjecí stanice</th>
+                                    <td>4 dvojité stanice</td>
+                                    <td>625 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Mezisoučet kompletní varianty</th>
+                                    <td></td>
+                                    <td>18 545 616 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Riziková rezerva</th>
+                                    <td>10 %</td>
+                                    <td>1 854 562 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Celkem kompletní varianta</th>
+                                    <td></td>
+                                    <td>20 400 178 Kč</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Počet základů a hmotnost oceli jsou pracovní předpoklady, nikoli statický výpočet. Základní
+                        konstrukce a FVE činí před rezervou 15 258 116 Kč; rezerva se uplatní také na zvolené doplňky.
+                    </p>
                 </details>
+            </div>
+            <div class="calculator econ-panel" id="econ-thermal">
+                <h3>2 / Fototermický carport</h3>
+                <p>Teoretická roční výroba tepla 804,96 MWh. Ekonomický přínos závisí na množství skutečně využitého
+                    tepla; výchozích 60 % je pouze scénář.</p>
+                <div class="controls econ-controls"><label for="eHeatUse">Využití tepla <output for="eHeatUse"
+                            id="eHeatUseOut">60 %</output><input data-unit="%" id="eHeatUse" max="100" min="0" step="1"
+                            type="range" value="60" /></label><label for="eHeatPrice">Cena nahrazeného tepla <output
+                            for="eHeatPrice" id="eHeatPriceOut">974 Kč/GJ</output><input data-unit="Kč/GJ"
+                            id="eHeatPrice" max="1800" min="0" step="1" type="range" value="974" /></label><label
+                        for="eThOpex">Provozní náklady <output for="eThOpex" id="eThOpexOut">1.2 % CAPEX</output><input
+                            data-unit="% CAPEX" id="eThOpex" max="3" min="0" step="0.1" type="range"
+                            value="1.2" /></label><label for="eThGrant">Hypotetická dotace <output for="eThGrant"
+                            id="eThGrantOut">30 %</output><input data-unit="%" id="eThGrant" max="50" min="0" step="5"
+                            type="range" value="30" /></label></div>
+                <div class="cards three">
+                    <article><b id="thCap">—</b><span>Celková investice</span></article>
+                    <article><b id="thNet">—</b><span>Čistý roční přínos</span></article>
+                    <article><b id="thPay">—</b><span>Prostá návratnost</span></article>
+                    <article><b id="thUsed">—</b><span>Využité teplo</span></article>
+                    <article><b id="thGrantCap">—</b><span>Investice po hypotetické dotaci</span></article>
+                    <article><b id="thGrantPay">—</b><span>Návratnost s dotací</span></article>
+                </div>
+                <div class="chart">
+                    <h3>Porovnání investic FVE a fototermiky</h3>
+                    <div class="econ-bars" id="thBars"></div>
+                </div>
+                <details class="technical-details">
+                    <summary>Položkový rozpočet a předpoklady</summary>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Položka</th>
+                                    <th scope="col">Cena vč. DPH</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Nosná konstrukce včetně základů a montáže</th>
+                                    <td>8 905 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Solární termické kolektory (600 × 26 000 Kč)</th>
+                                    <td>15 600 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Upevnění kolektorů</th>
+                                    <td>600 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Potrubí a izolace</th>
+                                    <td>1 400 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Nádrže a výměníky</th>
+                                    <td>1 200 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Čerpadla, regulace a zabezpečení</th>
+                                    <td>500 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Projekt, montáž a zprovoznění</th>
+                                    <td>600 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Mezisoučet</th>
+                                    <td>28 805 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Rezerva 10 %</th>
+                                    <td>2 880 500 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Celkem</th>
+                                    <td>31 685 500 Kč</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Cena kolektorů a konstrukce vychází z týmových podkladů. Ostatní položky jsou pracovní rozdělení
+                        horního odhadu, nikoli dodavatelské ceny. Stejnou plochu nelze současně využít pro obě
+                        technologie.</p>
+                </details>
+            </div>
+            <div class="calculator econ-panel" id="econ-wind">
+                <h3>3 / Větrná energie SD6</h3>
+                <p>Výpočet používá 1,461 MWh/rok na jednu turbínu a 1 550 000 Kč za instalaci. Větší počty jsou pouze
+                    lineární teoretické srovnání, ne návrh větrného parku.</p>
+                <div class="controls econ-controls"><label for="eWindN">Počet turbín <output for="eWindN"
+                            id="eWindNOut">1 ks</output><input data-unit="ks" id="eWindN" max="250" min="1" step="1"
+                            type="range" value="1" /></label><label for="eWindOpex">Provozní náklady <output
+                            for="eWindOpex" id="eWindOpexOut">1.2 % CAPEX</output><input data-unit="% CAPEX"
+                            id="eWindOpex" max="3" min="0" step="0.1" type="range" value="1.2" /></label></div>
+                <div class="cards three">
+                    <article><b id="wCap">—</b><span>Celková investice</span></article>
+                    <article><b id="wProd">—</b><span>Roční výroba</span></article>
+                    <article><b id="wNet">—</b><span>Čistý roční přínos</span></article>
+                    <article><b id="wPay">—</b><span>Prostá návratnost</span></article>
+                    <article><b id="wRatio">—</b><span>Investice oproti zvolené FVE</span></article>
+                    <article><b id="wArea">—</b><span>Orientační plocha rastru</span></article>
+                </div>
+                <div class="econ-buttons"><button class="btn secondary" data-en="1" type="button">1 turbína</button>
+                    <button class="btn secondary" data-en="56" type="button">Stejný výkon (56)</button> <button
+                        class="btn secondary" data-en="211" type="button">Stejná výroba (211)</button></div>
+                <div class="chart">
+                    <h3>Porovnání investic</h3>
+                    <div class="econ-bars" id="wBars"></div>
+                </div>
+                <div class="chart">
+                    <h3>Porovnání instalovaného výkonu</h3>
+                    <div class="econ-bars" id="wPowerBars"></div>
+                </div>
+                <div class="chart">
+                    <h3>Porovnání výroby elektřiny</h3>
+                    <div class="econ-bars" id="wEnergyBars"></div>
+                </div>
+                <p class="muted">Výkup, cena elektřiny a vlastní využití jsou společné s FVE. Rastr 28 × 28 m na turbínu
+                    (5 průměrů rotoru) je hrubý plošný odhad, nikoliv bezpečnostní odstup ani dispoziční návrh.</p>
+                <details class="technical-details">
+                    <summary>Rozpočet jedné turbíny</summary>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Položka</th>
+                                    <th scope="col">Cena vč. DPH – předpoklad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Turbína se stožárem a výbavou</th>
+                                    <td>1 000 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Základ a zemní práce</th>
+                                    <td>120 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Montáž a zdvihací technika</th>
+                                    <td>150 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Elektrické připojení, regulace a ochrany</th>
+                                    <td>80 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Doprava a dokumentace</th>
+                                    <td>50 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Rezerva</th>
+                                    <td>150 000 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Celkem</th>
+                                    <td>1 550 000 Kč</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Členění ceny je orientační pracovní rozdělení středního týmového odhadu. Zdroj: list Rozpočet;
+                        výroba: list Vítr. Režim DPH není samostatně doložen.</p>
+                </details>
+            </div>
+            <div class="calculator econ-panel" id="econ-hp">
+                <h3>4 / Tepelná čerpadla</h3>
+                <p>Dvě jednotky LG po 51 kW. Výchozí investice 5 650 000 Kč je střed odhadu 4 200 000–7 100 000 Kč.
+                    Náklady na elektřinu jsou v základu 5 Kč/kWh; levnější efektivní cenu lze zkoušet pouze jako scénář.
+                    Cena nahrazovaného tepla se přebírá z ovladače fototermiky výše.</p>
+                <div class="controls econ-controls"><label for="eScop">Sezónní topný faktor SCOP <output for="eScop"
+                            id="eScopOut">3.5 </output><input data-unit="" id="eScop" max="5" min="2" step="0.1"
+                            type="range" value="3.5" /></label><label for="eHpPrice">Efektivní cena elektřiny <output
+                            for="eHpPrice" id="eHpPriceOut">5 Kč/kWh</output><input data-unit="Kč/kWh" id="eHpPrice"
+                            max="10" min="0" step="0.1" type="range" value="5" /></label><label for="eHpQ">Roční dodávka
+                        tepla <output for="eHpQ" id="eHpQOut">200 MWh</output><input data-unit="MWh" id="eHpQ" max="220"
+                            min="180" step="1" type="range" value="200" /></label><label for="eHpOpex">Provozní náklady
+                        <output for="eHpOpex" id="eHpOpexOut">1.2 % CAPEX</output><input data-unit="% CAPEX"
+                            id="eHpOpex" max="3" min="0" step="0.1" type="range" value="1.2" /></label><label
+                        for="eHpGrant">Hypotetická dotace <output for="eHpGrant" id="eHpGrantOut">30 %</output><input
+                            data-unit="%" id="eHpGrant" max="50" min="0" step="5" type="range" value="30" /></label>
+                </div>
+                <div class="cards three">
+                    <article><b id="hpCap">—</b><span>Celková investice</span></article>
+                    <article><b id="hpNet">—</b><span>Čistá roční úspora</span></article>
+                    <article><b id="hpPay">—</b><span>Prostá návratnost</span></article>
+                    <article><b id="hpEl">—</b><span>Spotřeba elektřiny</span></article>
+                    <article><b id="hpUnit">—</b><span>Cena tepla – pouze elektřina</span></article>
+                    <article><b id="hpGrantPay">—</b><span>Návratnost s dotací</span></article>
+                </div>
+                <p class="formula">SCOP = dodané teplo / spotřebovaná elektřina. Při SCOP 3,5 dodá 1 kWh elektřiny spolu
+                    s 2,5 kWh tepla z okolí celkem 3,5 kWh tepla.</p>
+                <div class="chart">
+                    <h3>Porovnání ročních energetických nákladů</h3>
+                    <div class="econ-bars" id="hpBars"></div>
+                </div>
+                <details class="technical-details">
+                    <summary>Investiční náklady a předpoklady</summary>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Položka</th>
+                                    <th scope="col">Cena vč. DPH</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">2 × LG 51 kW</th>
+                                    <td>940 600 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Ostatní zařízení, montáž, projekce a rezervy</th>
+                                    <td>4 709 400 Kč</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Celkem</th>
+                                    <td>5 650 000 Kč</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Cena tepla z horkovodu se přebírá z ovladače fototermiky (výchozí 974 Kč/GJ). Zohledňujeme pouze
+                        skutečně nahrazené variabilní náklady. Součinnost s FVE vyžaduje časové profily; úspory nelze
+                        prostě sečíst.</p>
+                </details>
+            </div>
+            <details class="technical-details">
+                <summary>Pokročilé hodnocení základní FVE – NPV, IRR, diskont a citlivost</summary>
+                <div class="calculator">
+                    <h3>Podrobný model FVE (25 let)</h3>
+                    <p>Základní předvolby představují FVE bez baterie a nabíječek. CAPEX lze upravit v Kč včetně DPH.
+                        Model zahrnuje degradaci 0,4 % ročně, výměnu střídačů za 600 000 Kč v roce 13 a zvolený diskont;
+                        případná výměna baterie zde není zahrnuta.</p>
+                    <div class="controls"><label>Scénář<select id="preset">
+                                <option value="1">Realistický</option>
+                                <option value="0">Pesimistický</option>
+                                <option value="2">Optimistický</option>
+                            </select></label><label>CAPEX [Kč]<input id="cap" max="1000000000" min="1000000" step="1000"
+                                type="number" value="16783928" /></label><label>Výroba [MWh/rok]<input id="gen"
+                                max="1000" min="1" step="1" type="number" value="306.963752" /></label><label>Vlastní
+                            využití [%]<input id="own" max="100" min="0" step="1" type="number"
+                                value="85" /></label><label>Úspora
+                            [Kč/kWh]<input id="price" max="30" min="0" step="0.1" type="number"
+                                value="5" /></label><label>Výkup [Kč/kWh]<input id="export" max="30" min="0" step="0.1"
+                                type="number" value="1" /></label><label>OPEX [% CAPEX/rok]<input id="opex" max="10"
+                                min="0" step="0.1" type="number" value="1.2" /></label><label>Dotace [% CAPEX]<input
+                                id="grant" max="100" min="0" step="5" type="number" value="0" /></label><label>Diskont
+                            [%]<input id="disc" max="30" min="0" step="0.5" type="number" value="5" /></label></div>
+                    <div aria-live="polite" class="cards three" id="result"></div>
+                    <div class="chart" id="cashchart"></div>
+                    <details>
+                        <summary>Roční peněžní toky (tabulka)</summary>
+                        <div id="cashTable"></div>
+                    </details><button class="btn secondary" id="reset">Obnovit základní scénář</button>
+                </div>
             </details>
-
-
-
+            <h3>5 / Závěrečné porovnání technologií</h3>
+            <p>Tabulka se přepočítává podle nastavených scénářů. Větrné referenční varianty zůstávají na 1, 56 a 211
+                turbínách. Návratnost je bez dotace.</p>
             <div class="tablewrap">
                 <table>
                     <thead>
                         <tr>
-                            <th scope="col">Scénář</th>
-                            <th scope="col">Investice [mil.]</th>
-                            <th scope="col">Výroba [MWh]</th>
-                            <th scope="col">Vlastní využití</th>
-                            <th scope="col">Cena [Kč/kWh]</th>
-                            <th scope="col">Výkup [Kč/kWh]</th>
-                            <th scope="col">OPEX/rok</th>
-                            <th scope="col">Čistý CF₁ [mil.]</th>
-                            <th scope="col">Prostá [r.]</th>
-                            <th scope="col">NPV [mil.]</th>
-                            <th scope="col">IRR</th>
-                            <th scope="col">Disk. [r.]</th>
+                            <th>Technologie</th>
+                            <th>Investice vč. DPH</th>
+                            <th>Roční produkce</th>
+                            <th>Čistý roční přínos</th>
+                            <th>Prostá návratnost</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Pesimistický</th>
-                            <td>20,138</td>
-                            <td>276,3</td>
-                            <td>70 %</td>
-                            <td>3,50</td>
-                            <td>0,50</td>
-                            <td>1,5 %</td>
-                            <td>0,416</td>
-                            <td>48,4</td>
-                            <td>-14,965</td>
-                            <td>-5,55 %</td>
-                            <td>nenastane</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Realistický</th>
-                            <td>16,784</td>
-                            <td>307,0</td>
-                            <td>85 %</td>
-                            <td>5,00</td>
-                            <td>1,00</td>
-                            <td>1,2 %</td>
-                            <td>1,149</td>
-                            <td>14,6</td>
-                            <td>-1,611</td>
-                            <td>3,99 %</td>
-                            <td>nenastane</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Optimistický</th>
-                            <td>13,522</td>
-                            <td>337,7</td>
-                            <td>95 %</td>
-                            <td>6,00</td>
-                            <td>1,50</td>
-                            <td>1,0 %</td>
-                            <td>1,815</td>
-                            <td>7,5</td>
-                            <td>10,718</td>
-                            <td>12,18 %</td>
-                            <td>9,8</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Realistický + 30 % dotace</th>
-                            <td>11,749</td>
-                            <td>307,0</td>
-                            <td>85 %</td>
-                            <td>5,00</td>
-                            <td>1,00</td>
-                            <td>1,2 %</td>
-                            <td>1,149</td>
-                            <td>10,2</td>
-                            <td>3,424</td>
-                            <td>7,83 %</td>
-                            <td>16,0</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="eSummary"></tbody>
                 </table>
             </div>
-            <p>Kumulativní nediskontovaná návratnost realistického scénáře včetně degradace a výměny je 15,7 roku;
-                diskontovaná nenastane za 25 let. Při hypotetické 30% dotaci je NPV 3,424 mil. Kč a diskontovaná
-                návratnost 16,0 roku. Dotaci nepočítáme do základního scénáře.</p>
-            <div class="calculator">
-                <h3>Interaktivní ekonomický model</h3>
-                <p>Upravte předpoklady nebo vyberte scénář. Výsledky i křivky se ihned přepočítají. CAPEX před dotací,
-                    ceny v Kč/kWh vč. DPH.</p>
-                <div class="controls"><label>Scénář<select id="preset">
-                            <option value="1">Realistický</option>
-                            <option value="0">Pesimistický</option>
-                            <option value="2">Optimistický</option>
-                        </select></label><label>CAPEX [mil. Kč]<input id="cap" max="100" min="1" step="0.01"
-                            type="number" value="16.783928" /></label><label>Výroba [MWh/rok]<input id="gen" max="1000"
-                            min="1" step="1" type="number" value="306.963752" /></label><label>Vlastní využití [%]<input
-                            id="own" max="100" min="0" step="1" type="number" value="85" /></label><label>Úspora
-                        [Kč/kWh]<input id="price" max="30" min="0" step="0.1" type="number"
-                            value="5" /></label><label>Výkup [Kč/kWh]<input id="export" max="30" min="0" step="0.1"
-                            type="number" value="1" /></label><label>OPEX [% CAPEX/rok]<input id="opex" max="10" min="0"
-                            step="0.1" type="number" value="1.2" /></label><label>Dotace [% CAPEX]<input id="grant"
-                            max="100" min="0" step="5" type="number" value="0" /></label><label>Diskont [%]<input
-                            id="disc" max="30" min="0" step="0.5" type="number" value="5" /></label></div>
-                <div aria-live="polite" class="cards three" id="result"></div>
-                <div class="chart" id="cashchart"></div>
-                <details>
-                    <summary>Roční peněžní toky (tabulka)</summary>
-                    <div id="cashTable"></div>
-                </details><button class="btn secondary" id="reset">Obnovit základní scénář</button>
-            </div>
-            <h3>Citlivost NPV (ostatní vstupy základní)</h3>
-            <div class="tablewrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Parametr (jednotky výše)</th>
-                            <th scope="col">Dolní hodnota</th>
-                            <th scope="col">NPV [mil. Kč]</th>
-                            <th scope="col">Horní hodnota</th>
-                            <th scope="col">NPV [mil. Kč]</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">CAPEX</th>
-                            <td>13,43</td>
-                            <td>2,314</td>
-                            <td>20,14</td>
-                            <td>-5,535</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Výroba</th>
-                            <td>276,27</td>
-                            <td>-3,444</td>
-                            <td>337,66</td>
-                            <td>0,222</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Cena elektřiny</th>
-                            <td>4,00</td>
-                            <td>-5,152</td>
-                            <td>6,00</td>
-                            <td>1,930</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Vlastní využití</th>
-                            <td>70,00</td>
-                            <td>-4,110</td>
-                            <td>95,00</td>
-                            <td>0,056</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Hypotetická dotace [%]</th>
-                            <td>0</td>
-                            <td>-1,611</td>
-                            <td>30</td>
-                            <td>3,424</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p>Hlavní rizika: konstrukční cena, skutečně odvratitelné platby za elektřinu, odchylka výnosu, vlastní
-                spotřeba a nezajištěná dotace. Pokud je připojení bez přetoků, testovat nulový výkup a redukci energie.
-                Před investicí vyžádat nabídkový rozpočet a faktury, přepočítat cash flow a případně snížit výkon.</p>
+            <p class="note">Elektřina a teplo nejsou zaměnitelné produkty. Varianty nejsou společný projekt; přínosy se
+                nesčítají. Výsledky jsou scénářové, nikoli garantované výnosy nebo nabídky. FVE zůstává prioritním
+                řešením; tepelné čerpadlo je podmíněná doplňková možnost.</p>
         </section>
         <section id="emise">
             <div class="eyebrow">10 / Dopady</div>
@@ -2733,20 +2919,18 @@
             <div class="eyebrow">11 / Doporučení</div>
             <h2>Závěr a další kroky</h2>
             <p class="lead">Doporučujeme pokračovat v přípravě FVE carportu, nikoli zatím objednat realizaci.</p>
-            <p>Pracovní koncepce 334,8 kWp a 307 MWh/rok odpovídá přibližně 18,4 % extrapolovaného odběru. Při 85%
-                vlastní spotřebě, střední investici 16,78 mil. Kč a roční čisté úspoře 1,15 mil. Kč vychází orientační
-                prostá návratnost 14,6 let, avšak NPV −1,61 mil. Kč při 5 % za 25 let. Technická realizovatelnost je
-                podmíněna zaměřením, statikou, připojením a bezpečností; ekonomická smysluplnost závisí na nabídkové
-                ceně, tarifu a soudobosti. Baterii a tepelné čerpadlo hodnotit samostatně, vítr vyřadit, fototermiku jen
-                jako alternativu s prokázaným odběrem tepla.</p>
+            <p>Pracovní koncepce 334,8 kWp a 307 MWh/rok odpovídá přibližně 18,4 % odhadované roční spotřeby.
+                Doporučujeme pokračovat v přípravě fotovoltaického carportu. Ekonomické výsledky a alternativy jsou
+                soustředěny v kapitole 09. Realizace vyžaduje zaměření, statické posouzení, ověření připojení a
+                bezpečnosti. Fototermiku posoudit podle odběru tepla, tepelné čerpadlo jako doplňkový zdroj, vítr v této
+                lokalitě není vhodná náhrada FVE.</p>
             <ol class="steps">
                 <li>Zaměřit parkoviště, ověřit počet stání, podzemní sítě, výšky a vlastnictví.</li>
                 <li>Získat 15min odběry, tepelnou bilanci, tarif, rezervovaný výkon a hranice měření.</li>
                 <li>Provést nový PVGIS a studii zastínění, optimalizovat počet modulů a konstrukci.</li>
-                <li>Podat nezávazné poptávky, ověřit podmínky PDS, požární a stavební posouzení.</li>
+                <li>Vyhodnotit odpovědi na odeslané poptávky, ověřit podmínky PDS, požární a stavební posouzení.</li>
                 <li>Aktualizovat ekonomický model, ověřit dotační nárok a veřejné zadávání.</li>
             </ol>
-
             <details class="technical-details">
                 <summary>Přehled splnění zadání</summary>
                 <div class="tablewrap">
@@ -2806,8 +2990,8 @@
                             </tr>
                             <tr>
                                 <th scope="row">Odeslaná poptávka</th>
-                                <td>Nesplněno</td>
-                                <td>Tým odešle a doloží.</td>
+                                <td>Splněno</td>
+                                <td>Odesláno dle informace řešitelského týmu; uchovat doklad.</td>
                             </tr>
                             <tr>
                                 <th scope="row">Vyhodnocení dotazníku</th>
@@ -2827,14 +3011,10 @@
                     aktualizace je
                     třeba ověřit po nasazení.</p>
             </details>
-
-
         </section>
         <section id="zdroje">
             <div class="eyebrow">12 / Transparentnost</div>
             <h2>Zdroje a podklady</h2>
-
-
             <p>Studie vychází z týmových výpočtů a scénářového ekonomického modelu. Výsledky nejsou autorizovanou
                 projektovou dokumentací.</p>
             <h3>Podklady a odborné odkazy</h3>
@@ -2842,7 +3022,6 @@
                 projekt(2).pdf, 24. 11. 2026, str. 2–3. Výsledky dotazníku převzaté ze starší webové verze (zdroj uveden
                 jako doc1.pdf). Externí přístup 29. 11. 2026, není-li uvedeno
                 jinak.</p>
-
             <div class="sources">
                 <p><a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/api-non-interactive-service_en"
                         rel="noopener noreferrer" target="_blank">JRC – PVGIS API a konvence azimutu</a> · metodika,
@@ -2875,9 +3054,9 @@
             </div>
         </section>
     </main>
-    <footer>UOZ · FSI VUT Brno · 2026 · Studentská studie, nikoli realizační dokumentace. <a href="#uvod">Zpět
+    <footer>UOZ · FSI VUT Brno · 2026 · Studentská studie · <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Zpět
             nahoru</a></footer>
-    <script>(() => { const $ = id => document.getElementById(id), F = (v, d = 1) => Number.isFinite(v) ? v.toLocaleString('cs-CZ', { minimumFractionDigits: d, maximumFractionDigits: d }) : 'nenastane'; const ids = ['cap', 'gen', 'own', 'price', 'export', 'opex', 'grant', 'disc']; const sets = [[20.137568, 276.267377, 70, 3.5, .5, 1.5, 0, 5], [16.783928, 306.963752, 85, 5, 1, 1.2, 0, 5], [13.521812, 337.660128, 95, 6, 1.5, 1, 0, 5]]; function preset(i) { ids.forEach((id, j) => $(id).value = sets[i][j]); $('preset').value = i; run() } function run() { let v = ids.map(id => { const el = $(id); return Math.max(+el.min, Math.min(+el.max, Number(el.value) || 0)) }); const [c, g, s, p, x, o, h, r] = v; const cap = c * 1e6, init = cap * (1 - h / 100), rate = r / 100, cash = [-init], cum = [-init], dis = [-init]; for (let y = 1; y <= 25; y++) { cash[y] = g * 1000 * Math.pow(.996, y - 1) * (s / 100 * p + (1 - s / 100) * x) - cap * o / 100 - (y === 13 ? 600000 : 0); cum[y] = cum[y - 1] + cash[y]; dis[y] = dis[y - 1] + cash[y] / Math.pow(1 + rate, y) } function pb(arr) { if (arr[0] >= 0) return 0; for (let i = 1; i < arr.length; i++)if (arr[i] >= 0 && arr[i - 1] < 0) return i - 1 - arr[i - 1] / (arr[i] - arr[i - 1]); return NaN } function npv(q) { return cash.reduce((a, b, i) => a + b / Math.pow(1 + q, i), 0) } let irr = NaN, l = -.95, u = 5; if (init > 0 && npv(l) * npv(u) < 0) { for (let i = 0; i < 80; i++) { let m = (l + u) / 2; if (npv(l) * npv(m) > 0) l = m; else u = m } irr = (l + u) / 2 * 100 } const stats = [[F(cash[1] / 1e6, 3) + ' mil. Kč', 'Čistý CF v 1. roce'], [F(dis[25] / 1e6, 3) + ' mil. Kč', 'NPV · 25 let'], [F(irr, 2) + (Number.isFinite(irr) ? ' %' : ''), 'IRR (orientační kořen)'], [cash[1] > 0 ? F(init / cash[1]) + ' let' : 'nenastane', 'Prostá I / CF₁'], [Number.isFinite(pb(cum)) ? F(pb(cum)) + ' let' : 'nenastane', 'Kumulativní návratnost'], [Number.isFinite(pb(dis)) ? F(pb(dis)) + ' let' : 'nenastane', 'Diskontovaná návratnost']]; $('result').innerHTML = stats.map(([a, b]) => `<article><b>${a}</b><span>${b}</span></article>`).join(''); const top = 20, bottom = 240, left = 65, right = 735, min = Math.min(0, ...cum, ...dis) / 1e6, max = Math.max(0, ...cum, ...dis) / 1e6, range = Math.max(1, max - min), Y = t => bottom - (t / 1e6 - min) / range * (bottom - top), X = i => left + (right - left) * i / 25; let svg = `<svg viewBox="0 0 760 290" role="img" aria-label="Graf kumulativních a diskontovaných peněžních toků, miliony korun"><text class="axis" x="8" y="14">mil. Kč</text>`; for (let i = 0; i <= 4; i++) { let val = min + range * i / 4, y = Y(val * 1e6); svg += `<line x1="${left}" x2="${right}" y1="${y}" y2="${y}" stroke="#dce4e9"/><text x="56" y="${y + 4}" text-anchor="end" class="axis">${F(val, 1)}</text>` } svg += `<line x1="${left}" x2="${right}" y1="${Y(0)}" y2="${Y(0)}" stroke="#708492" stroke-dasharray="5 4"/>`; for (let i = 0; i <= 25; i += 5)svg += `<text class="axis" x="${X(i)}" y="257" text-anchor="middle">${i}</text>`; for (const [arr, col] of [[cum, '#168569'], [dis, '#345c81']]) { svg += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${arr.map((t, i) => X(i) + ',' + Y(t)).join(' ')}"/>`; arr.forEach((t, i) => svg += `<circle cx="${X(i)}" cy="${Y(t)}" r="3" fill="${col}"><title>Rok ${i}: ${F(t / 1e6, 3)} mil. Kč</title></circle>`) } svg += '<text x="65" y="281" fill="#168569" font-size="13">● Kumulativní</text><text x="250" y="281" fill="#345c81" font-size="13">● Diskontovaný</text><text x="735" y="281" text-anchor="end" class="axis">rok</text></svg>'; $('cashchart').innerHTML = svg; $('cashTable').innerHTML = '<div class="tablewrap"><table><thead><tr><th>Rok</th><th>CF [Kč]</th><th>Kumulativní [Kč]</th><th>Diskontovaný kum. [Kč]</th></tr></thead><tbody>' + cash.map((v, i) => `<tr><th>${i}</th><td>${F(v, 0)}</td><td>${F(cum[i], 0)}</td><td>${F(dis[i], 0)}</td></tr>`).join('') + '</tbody></table></div>' } ids.forEach(id => $(id).addEventListener('input', run)); $('preset').addEventListener('change', e => preset(+e.target.value)); $('reset').addEventListener('click', () => preset(1)); $('copyEmail').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('emailText').textContent); $('copyStatus').textContent = ' Zkopírováno.' } catch (e) { const r = document.createRange(); r.selectNodeContents($('emailText')); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); $('copyStatus').textContent = ' Text označen; použijte Ctrl+C.' } }); run(); if ('IntersectionObserver' in window) { const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id)) } }), { rootMargin: '-20% 0px -65% 0px' }); document.querySelectorAll('main section').forEach(s => obs.observe(s)) } })();</script>
+    <script>(() => { const $ = id => document.getElementById(id), F = (v, d = 1) => Number.isFinite(v) ? v.toLocaleString('cs-CZ', { minimumFractionDigits: d, maximumFractionDigits: d }) : 'nenastane'; const ids = ['cap', 'gen', 'own', 'price', 'export', 'opex', 'grant', 'disc']; const sets = [[20137568, 276.267377, 70, 3.5, .5, 1.5, 0, 5], [16783928, 306.963752, 85, 5, 1, 1.2, 0, 5], [13521812, 337.660128, 95, 6, 1.5, 1, 0, 5]]; function preset(i) { ids.forEach((id, j) => $(id).value = sets[i][j]); $('preset').value = i; run() } function run() { let v = ids.map(id => { const el = $(id); return Math.max(+el.min, Math.min(+el.max, Number(el.value) || 0)) }); const [c, g, s, p, x, o, h, r] = v; const cap = c, init = cap * (1 - h / 100), rate = r / 100, cash = [-init], cum = [-init], dis = [-init]; for (let y = 1; y <= 25; y++) { cash[y] = g * 1000 * Math.pow(.996, y - 1) * (s / 100 * p + (1 - s / 100) * x) - cap * o / 100 - (y === 13 ? 600000 : 0); cum[y] = cum[y - 1] + cash[y]; dis[y] = dis[y - 1] + cash[y] / Math.pow(1 + rate, y) } function pb(arr) { if (arr[0] >= 0) return 0; for (let i = 1; i < arr.length; i++)if (arr[i] >= 0 && arr[i - 1] < 0) return i - 1 - arr[i - 1] / (arr[i] - arr[i - 1]); return NaN } function npv(q) { return cash.reduce((a, b, i) => a + b / Math.pow(1 + q, i), 0) } let irr = NaN, l = -.95, u = 5; if (init > 0 && npv(l) * npv(u) < 0) { for (let i = 0; i < 80; i++) { let m = (l + u) / 2; if (npv(l) * npv(m) > 0) l = m; else u = m } irr = (l + u) / 2 * 100 } const stats = [[F(cash[1], 0) + ' Kč', 'Čistý CF v 1. roce'], [F(dis[25], 0) + ' Kč', 'NPV · 25 let'], [F(irr, 2) + (Number.isFinite(irr) ? ' %' : ''), 'IRR (orientační kořen)'], [cash[1] > 0 ? F(init / cash[1]) + ' let' : 'nenastane', 'Prostá I / CF₁'], [Number.isFinite(pb(cum)) ? F(pb(cum)) + ' let' : 'nenastane', 'Kumulativní návratnost'], [Number.isFinite(pb(dis)) ? F(pb(dis)) + ' let' : 'nenastane', 'Diskontovaná návratnost']]; $('result').innerHTML = stats.map(([a, b]) => `<article><b>${a}</b><span>${b}</span></article>`).join(''); const top = 20, bottom = 240, left = 105, right = 735, min = Math.min(0, ...cum, ...dis) / 1e6, max = Math.max(0, ...cum, ...dis) / 1e6, range = Math.max(1, max - min), Y = t => bottom - (t / 1e6 - min) / range * (bottom - top), X = i => left + (right - left) * i / 25; let svg = `<svg viewBox="0 0 760 290" role="img" aria-label="Graf kumulativních a diskontovaných peněžních toků, koruny"><text class="axis" x="8" y="14">Kč</text>`; for (let i = 0; i <= 4; i++) { let val = min + range * i / 4, y = Y(val * 1e6); svg += `<line x1="${left}" x2="${right}" y1="${y}" y2="${y}" stroke="#dce4e9"/><text x="99" y="${y + 4}" text-anchor="end" class="axis">${F(val * 1e6, 0)}</text>` } svg += `<line x1="${left}" x2="${right}" y1="${Y(0)}" y2="${Y(0)}" stroke="#708492" stroke-dasharray="5 4"/>`; for (let i = 0; i <= 25; i += 5)svg += `<text class="axis" x="${X(i)}" y="257" text-anchor="middle">${i}</text>`; for (const [arr, col] of [[cum, '#168569'], [dis, '#345c81']]) { svg += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${arr.map((t, i) => X(i) + ',' + Y(t)).join(' ')}"/>`; arr.forEach((t, i) => svg += `<circle cx="${X(i)}" cy="${Y(t)}" r="3" fill="${col}"><title>Rok ${i}: ${F(t, 0)} Kč</title></circle>`) } svg += '<text x="65" y="281" fill="#168569" font-size="13">● Kumulativní</text><text x="250" y="281" fill="#345c81" font-size="13">● Diskontovaný</text><text x="735" y="281" text-anchor="end" class="axis">rok</text></svg>'; $('cashchart').innerHTML = svg; $('cashTable').innerHTML = '<div class="tablewrap"><table><thead><tr><th>Rok</th><th>CF [Kč]</th><th>Kumulativní [Kč]</th><th>Diskontovaný kum. [Kč]</th></tr></thead><tbody>' + cash.map((v, i) => `<tr><th>${i}</th><td>${F(v, 0)}</td><td>${F(cum[i], 0)}</td><td>${F(dis[i], 0)}</td></tr>`).join('') + '</tbody></table></div>' } ids.forEach(id => $(id).addEventListener('input', run)); $('preset').addEventListener('change', e => preset(+e.target.value)); $('reset').addEventListener('click', () => preset(1)); $('copyEmail')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText($('emailText').textContent); $('copyStatus').textContent = ' Zkopírováno.' } catch (e) { const r = document.createRange(); r.selectNodeContents($('emailText')); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); $('copyStatus').textContent = ' Text označen; použijte Ctrl+C.' } }); run(); if ('IntersectionObserver' in window) { const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id)) } }), { rootMargin: '-20% 0px -65% 0px' }); document.querySelectorAll('main section').forEach(s => obs.observe(s)) } })();</script>
     <script>
         (() => {
             const button = document.getElementById('theme-toggle');
@@ -2897,7 +3076,29 @@
             sync();
         })();
     </script>
-
+    <script>(() => {
+            const $ = id => document.getElementById(id), num = id => Number($(id).value), f = (v, d = 0) => v.toLocaleString('cs-CZ', { minimumFractionDigits: d, maximumFractionDigits: d }), kc = v => f(v) + ' Kč', pay = (i, n) => n > 0 ? f(i / n, 1) + ' let' : 'Nenastane', set = (id, v) => $(id).textContent = v;
+            const gen = 306963.752, windGen = 1461.12353452838, thermalCap = 31685500, hpCap = 5650000, baseCap = 15258116;
+            function bars(id, rows, fmt = kc) { const m = id === 'fBreak' ? Math.max(1, rows.reduce((a, r) => a + Math.abs(r[1]), 0)) : Math.max(1, ...rows.map(r => Math.abs(r[1]))); $(id).innerHTML = rows.map(([name, v, col]) => `<div class="econ-bar-label"><span>${name}</span><strong>${fmt(v)}${id === 'fBreak' ? ' · ' + f(100 * v / m, 1) + ' %' : ''}</strong></div><div class="econ-track"><i class="${col || ''}" style="width:${100 * Math.abs(v) / m}%"></i></div>`).join('') }
+            function trend(cap, net, grant) { const a = Array.from({ length: 26 }, (_, i) => -cap + i * net), b = Array.from({ length: 26 }, (_, i) => -cap * (1 - grant) + i * net), lo = Math.min(0, ...a, ...b), hi = Math.max(0, ...a, ...b), x = i => 115 + i * 24.6, y = v => 225 - (v - lo) / Math.max(1, hi - lo) * 200; let out = '<text x="8" y="14" class="axis">Kč</text>'; for (let i = 0; i < 5; i++) { let v = lo + (hi - lo) * i / 4; out += `<line x1="115" x2="730" y1="${y(v)}" y2="${y(v)}" stroke="#dce4e9"/><text x="108" y="${y(v) + 4}" text-anchor="end" class="axis">${f(v)}</text>` } for (let i = 0; i <= 25; i += 5)out += `<text x="${x(i)}" y="245" text-anchor="middle" class="axis">${i}</text>`; out += `<line x1="115" x2="730" y1="${y(0)}" y2="${y(0)}" stroke="#708492" stroke-dasharray="4 4"/>`; for (const [arr, col] of [[a, '#345c81'], [b, '#168569']]) out += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${arr.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>`; out += '<text x="115" y="264" class="axis">● Bez dotace</text><text x="350" y="264" class="axis">● S dotací (zelená)</text><text x="730" y="264" text-anchor="end" class="axis">rok</text>'; $('fTrend').innerHTML = out; }
+            function update() {
+                document.querySelectorAll('#ekonomika input[type=range]').forEach(el => { const step = +el.step; set(el.id + 'Out', f(+el.value, step < 1 ? 1 : 0) + (el.dataset.unit ? ' ' + el.dataset.unit : '')) });
+                const own = num('eOwn') / 100, price = num('ePrice'), ex = num('eExport'), gross = gen * (own * price + (1 - own) * ex), batt = $('eBat').checked ? 2662500 : 0, ev = $('eEv').checked ? 625000 : 0, reserve = (baseCap + batt + ev) * .1, cap = baseCap + batt + ev + reserve, op = cap * num('eOpex') / 100, net = gross - op, grant = num('eGrant') / 100;
+                for (const [id, val] of Object.entries({ fCap: kc(cap), fNet: kc(net), fPay: pay(cap, net), fGrantCap: kc(cap * (1 - grant)), fGrantPay: pay(cap * (1 - grant), net), fGross: kc(gross) })) set(id, val);
+                bars('fBreak', [['Nosná konstrukce', 8905000], ['Fotovoltaická technologie', 6353116, 'green'], ['Baterie', batt, 'gold'], ['Nabíjení', ev], ['Rezerva', reserve]]);
+                $('fAnnual').innerHTML = [['Roční výroba', f(gen, 0) + ' kWh'], ['Předpoklad vlastního využití', f(own * 100) + ' %'], ['Přímo využitá elektřina – scénář', f(gen * own) + ' kWh'], ['Přebytek – scénář', f(gen * (1 - own)) + ' kWh'], ['Úspora za nákup elektřiny', kc(gen * own * price)], ['Příjem za přebytky', kc(gen * (1 - own) * ex)], ['Provozní náklady', kc(op)]].map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join(''); trend(cap, net, grant);
+                const heatPrice = num('eHeatPrice') * 3.6, thUsed = 804.96 * num('eHeatUse') / 100, thNet = thUsed * heatPrice - thermalCap * num('eThOpex') / 100, thGrant = num('eThGrant') / 100;
+                for (const [id, val] of Object.entries({ thCap: kc(thermalCap), thNet: kc(thNet), thPay: pay(thermalCap, thNet), thUsed: f(thUsed, 2) + ' MWh', thGrantCap: kc(thermalCap * (1 - thGrant)), thGrantPay: pay(thermalCap * (1 - thGrant), thNet) })) set(id, val);
+                bars('thBars', [['Zvolená FVE', cap, 'green'], ['Fototermika', thermalCap, 'gold']]);
+                const n = num('eWindN'), w = (n) => { let c = n * 1550000, e = n * windGen, net = e * (own * price + (1 - own) * ex) - c * num('eWindOpex') / 100; return [c, e, net] }; const [wc, we, wn] = w(n);
+                for (const [id, val] of Object.entries({ wCap: kc(wc), wProd: f(we / 1000, 2) + ' MWh', wNet: kc(wn), wPay: pay(wc, wn), wRatio: f(wc / cap, 2) + '×', wArea: f(n * 28 * 28) + ' m²' })) set(id, val); bars('wBars', [['Zvolená FVE', cap, 'green'], [n + '× SD6', wc]]); bars('wPowerBars', [['FVE – DC', 334.8, 'green'], [n + '× SD6', n * 6]], v => f(v, 1) + ' kW'); bars('wEnergyBars', [['FVE', gen / 1000, 'green'], [n + '× SD6', we / 1000]], v => f(v, 2) + ' MWh');
+                const q = num('eHpQ'), scop = num('eScop'), el = q / scop, elCost = el * 1000 * num('eHpPrice'), avoided = q * heatPrice, hpNet = avoided - elCost - hpCap * num('eHpOpex') / 100;
+                for (const [id, val] of Object.entries({ hpCap: kc(hpCap), hpNet: kc(hpNet), hpPay: pay(hpCap, hpNet), hpEl: f(el, 1) + ' MWh', hpUnit: f(num('eHpPrice') / scop, 2) + ' Kč/kWh', hpGrantPay: pay(hpCap * (1 - num('eHpGrant') / 100), hpNet) })) set(id, val); bars('hpBars', [['Horkovod – nahrazené teplo', avoided], ['Tepelná čerpadla – elektřina', elCost, 'green']]);
+                const rows = [[batt && ev ? 'Kompletní FVE carport' : batt ? 'FVE + baterie' : ev ? 'FVE + nabíjení' : 'Základní FVE', cap, gen / 1000, 'el.', net], ['Fototermický carport', thermalCap, 804.96, 'tep.', thNet], ...[1, 56, 211].map(i => { let [c, e, n] = w(i); return [i + '× větrná turbína', c, e / 1000, 'el.', n] }), ['2 tepelná čerpadla', hpCap, q, 'tep.', hpNet]]; $('eSummary').innerHTML = rows.map(([a, c, e, u, n]) => `<tr><th scope="row">${a}</th><td>${kc(c)}</td><td>${f(e, 2)} MWh ${u}</td><td>${kc(n)}</td><td>${pay(c, n)}</td></tr>`).join('');
+            }
+            document.querySelectorAll('#ekonomika .econ-panel input').forEach(el => el.addEventListener('input', update)); document.querySelectorAll('[data-en]').forEach(b => b.addEventListener('click', () => { $('eWindN').value = b.dataset.en; update() })); update();
+            const frame = $('windFrame'); if (frame) { let obs; function fitFrame() { try { const main = frame.contentDocument.querySelector('main'); if (!main) return; const fit = () => { let h = Math.ceil(main.getBoundingClientRect().height) + 4; if (Math.abs(frame.clientHeight - h) > 2) frame.style.height = h + 'px' }; obs?.disconnect(); fit(); obs = new ResizeObserver(fit); obs.observe(main) } catch (e) { } } frame.addEventListener('load', fitFrame); if (frame.contentDocument?.readyState === 'complete') fitFrame(); }
+        })();</script>
 </body>
 
 </html>
