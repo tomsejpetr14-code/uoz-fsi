@@ -1312,7 +1312,7 @@
                     href="#varianty">Varianty</a><a href="#navrh">Carport</a><a href="#normy">Normy</a><a
                     href="#dotace">Dotace</a><a href="#dodavatele">Dodavatelé</a><a href="#dotaznik">Dotazník</a><a
                     href="#ekonomika">Ekonomika</a><a href="#emise">Emise</a><a
-                    href="#zdroje">Zdroje</a></div>
+                    href="#zdroje">Zdroje</a><a href="#pripominky">Připomínky</a></div>
             <button aria-label="Přepnout tmavý režim" aria-pressed="false" class="theme-toggle" id="theme-toggle"
                 type="button">
                 <svg aria-hidden="true" class="sun-icon" fill="none" stroke="currentColor" stroke-linecap="round"
@@ -2933,6 +2933,68 @@
                         rel="noopener noreferrer" target="_blank">MPO – emise</a>. Další přímé zdroje jsou u příslušných
                     kapitol.</p>
             </div>
+        </section>
+
+        <section id="pripominky">
+            <div class="eyebrow">12 / Zpětná vazba</div>
+            <h2>Připomínky a diskuze</h2>
+            <p>Máte k návrhu otázku, technickou připomínku nebo návrh na zlepšení?
+                Podělte se o něj s řešitelským týmem.</p>
+            <p class="muted">Příspěvky jsou veřejné a ukládají se do GitHub Issues.
+                K odeslání je nutné přihlášení účtem GitHub.
+                Neuvádějte osobní ani důvěrné údaje.</p>
+            <style>
+                #pripominky .utterances { max-width: 100%; margin: 0; }
+                @media print { #pripominky { display: none; } }
+            </style>
+            <div id="uoz-comments"></div>
+            <p class="muted">Pokud se diskuze nenačte, můžete ji otevřít
+                <a href="https://github.com/tomsejpetr14-code/uoz-fsi/issues"
+                   target="_blank" rel="noopener noreferrer">přímo na GitHubu</a>.</p>
+            <script>
+                (() => {
+                    const host = document.getElementById('uoz-comments');
+                    const origin = 'https://utteranc.es';
+                    const theme = () => document.documentElement.dataset.theme === 'dark'
+                        ? 'dark-blue' : 'github-light';
+
+                    const syncTheme = () => {
+                        const frame = host.querySelector('iframe.utterances-frame');
+                        if (frame && frame.contentWindow) {
+                            frame.contentWindow.postMessage(
+                                { type: 'set-theme', theme: theme() }, origin
+                            );
+                        }
+                    };
+
+                    new MutationObserver(syncTheme).observe(document.documentElement, {
+                        attributes: true, attributeFilter: ['data-theme']
+                    });
+                    const watchFrame = new MutationObserver(() => {
+                        const frame = host.querySelector('iframe.utterances-frame');
+                        if (frame) {
+                            frame.addEventListener('load', syncTheme);
+                            syncTheme();
+                            watchFrame.disconnect();
+                        }
+                    });
+                    watchFrame.observe(host, { childList: true, subtree: true });
+
+                    const script = document.createElement('script');
+                    script.src = origin + '/client.js';
+                    script.setAttribute('repo', 'tomsejpetr14-code/uoz-fsi');
+                    script.setAttribute('issue-term', 'Připomínky k projektu UOZ FEKT');
+                    script.setAttribute('theme', theme());
+                    script.crossOrigin = 'anonymous';
+                    script.async = true;
+                    script.onerror = () => {
+                        const message = document.createElement('p');
+                        message.textContent = 'Diskuzi se nepodařilo načíst. Použijte odkaz na GitHub níže.';
+                        host.appendChild(message);
+                    };
+                    host.appendChild(script);
+                })();
+            </script>
         </section>
     </main>
     <footer>UOZ · FSI VUT Brno · 2026 · Studentská studie · <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Zpět
